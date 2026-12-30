@@ -47,12 +47,20 @@ function asset_accounts_ready(): bool
             id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
             name VARCHAR(120) NOT NULL,
             email VARCHAR(190) NOT NULL UNIQUE,
+            member_id INT UNSIGNED NULL,
             password_hash VARCHAR(255) NOT NULL,
             active TINYINT(1) NOT NULL DEFAULT 1,
             demo_mode TINYINT(1) NOT NULL DEFAULT 0,
             last_login_at DATETIME NULL,
-            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE KEY uq_digital_asset_member (member_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        if (!db()->query("SHOW COLUMNS FROM digital_asset_accounts LIKE 'member_id'")->fetch()) {
+            db()->exec('ALTER TABLE digital_asset_accounts ADD member_id INT UNSIGNED NULL AFTER email');
+        }
+        if (!db()->query("SHOW INDEX FROM digital_asset_accounts WHERE Key_name = 'uq_digital_asset_member'")->fetch()) {
+            db()->exec('ALTER TABLE digital_asset_accounts ADD UNIQUE KEY uq_digital_asset_member (member_id)');
+        }
         if (!db()->query("SHOW COLUMNS FROM digital_asset_accounts LIKE 'demo_mode'")->fetch()) {
             db()->exec('ALTER TABLE digital_asset_accounts ADD demo_mode TINYINT(1) NOT NULL DEFAULT 0 AFTER active');
         }
@@ -62,12 +70,51 @@ function asset_accounts_ready(): bool
     }
 }
 
+/** Reuse a Family Portal identity for the Digital Assets area. */
+function asset_account_for_trust_member(int $memberId): ?int
+{
+    if (!asset_accounts_ready()) return null;
+    $st = db()->prepare('SELECT id, name, email, password_hash FROM members WHERE id = ? AND active = 1 AND password_hash IS NOT NULL');
+    $st->execute([$memberId]);
+    $member = $st->fetch();
+    if (!$member) return null;
+
+    $st = db()->prepare('SELECT id, member_id, active FROM digital_asset_accounts WHERE member_id = ? OR email = ? LIMIT 1');
+    $st->execute([$memberId, $member['email']]);
+    $existing = $st->fetch();
+    if ($existing) {
+        if (!(int) $existing['active'] || ($existing['member_id'] !== null && (int) $existing['member_id'] !== $memberId)) return null;
+        try {
+            $st = db()->prepare('UPDATE digital_asset_accounts SET member_id = ?, name = ?, password_hash = ? WHERE id = ?');
+            $st->execute([$memberId, $member['name'], $member['password_hash'], $existing['id']]);
+            return (int) $existing['id'];
+        } catch (PDOException $e) {
+            return null;
+        }
+    }
+
+    try {
+        $st = db()->prepare('INSERT INTO digital_asset_accounts (name, email, member_id, password_hash) VALUES (?, ?, ?, ?)');
+        $st->execute([$member['name'], $member['email'], $memberId, $member['password_hash']]);
+        return (int) db()->lastInsertId();
+    } catch (PDOException $e) {
+        $st = db()->prepare('SELECT id FROM digital_asset_accounts WHERE member_id = ?');
+        $st->execute([$memberId]);
+        $id = $st->fetchColumn();
+        return $id ? (int) $id : null;
+    }
+}
+
 function asset_account_current(): ?array
 {
     static $loaded = false;
     static $account = null;
     if ($loaded) return $account;
     $loaded = true;
+    if (empty($_SESSION['digital_asset_account_id']) && !empty($_SESSION['member_id'])) {
+        $linkedId = asset_account_for_trust_member((int) $_SESSION['member_id']);
+        if ($linkedId) asset_account_begin_session($linkedId);
+    }
     if (!empty($_SESSION['digital_asset_account_id']) && asset_accounts_ready()) {
         $st = db()->prepare('SELECT id, name, email, demo_mode, created_at, last_login_at FROM digital_asset_accounts WHERE id = ? AND active = 1');
         $st->execute([(int) $_SESSION['digital_asset_account_id']]);

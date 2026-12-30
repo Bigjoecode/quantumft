@@ -25,6 +25,7 @@ if ($member && $_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors) {
         $pdo->prepare('UPDATE members SET password_hash = ?, invite_hash = NULL, invite_expires = NULL, last_login_at = NOW() WHERE id = ?')
             ->execute([password_hash($pw, PASSWORD_DEFAULT), $member['id']]);
+        unset($_SESSION['digital_asset_account_id'], $_SESSION['uid'], $_SESSION['admin_seen']);
         session_regenerate_id(true);
         $_SESSION['member_id'] = (int) $member['id'];
         $_SESSION['member_seen'] = time();

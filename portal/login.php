@@ -28,6 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $row = $st->fetch();
         $hash = $row['password_hash'] ?? password_hash('timing-dummy', PASSWORD_DEFAULT);
         if (password_verify((string) ($_POST['password'] ?? ''), $hash) && $row) {
+            unset($_SESSION['digital_asset_account_id'], $_SESSION['uid'], $_SESSION['admin_seen']);
             session_regenerate_id(true);
             $_SESSION['member_id'] = (int) $row['id'];
             $_SESSION['member_seen'] = time();

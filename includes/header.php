@@ -60,7 +60,7 @@ $desc   = $pageDesc ?? 'A private family trust structure protecting property, in
       <?php foreach ($S['nav'] as $key => [$label, $href]): ?>
         <?php if ($site === 'crypto' && $key === 'account'): $label = function_exists('asset_account_current') && asset_account_current() ? 'Dashboard' : 'Sign in'; ?>
         <a href="<?= e(base_url($href)) ?>"<?= $key === $active ? ' class="is-active" aria-current="page"' : '' ?>><?= e($label) ?></a>
-        <?php if (!function_exists('asset_account_current') || !asset_account_current()): ?><a href="<?= e(base_url('digital/user/register.html')) ?>">Create account</a><?php endif; ?>
+        <?php if (!function_exists('asset_account_current') || !asset_account_current()): ?><a href="<?= e(base_url('portal/login.php')) ?>">Family Trust Portal</a><?php endif; ?>
         <?php else: ?>
         <a href="<?= e(base_url($href)) ?>"<?= $key === $active ? ' class="is-active" aria-current="page"' : '' ?>><?= e($label) ?></a>
         <?php endif; ?>
