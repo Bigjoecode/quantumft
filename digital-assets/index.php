@@ -26,7 +26,8 @@ $assets = [
       <h1>Family crypto.<span class="br"><em>Vault-grade discipline.</em></span></h1>
       <p class="lead">We secure, manage and plan the inheritance of the family trust's digital assets: Bitcoin, XRP, Stellar and USDT. Everything runs under a written investment policy, with institutional custody and multi-approval controls, so no single person can move the family's crypto.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="<?= e(base_url('contact.php?dept=crypto')) ?>">Request a Briefing <?= icon('arrow') ?></a>
+        <a class="btn btn-primary" href="<?= e(base_url('digital/user/login')) ?>">Sign In to Digital Assets <?= icon('arrow') ?></a>
+        <a class="btn btn-ghost" href="<?= e(base_url('contact.php?dept=crypto')) ?>">Request a Briefing <?= icon('arrow') ?></a>
         <a class="btn btn-ghost" href="<?= e(base_url('digital-assets/custody.php')) ?>">Custody &amp; Security</a>
       </div>
       <div class="hero-meta">

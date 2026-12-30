@@ -12,6 +12,9 @@ require __DIR__ . '/includes/header.php';
     <span class="eyebrow">ASSET OWNERSHIP</span>
     <h1>Investments</h1>
     <p class="lead">Shares, bonds, and portfolios held within a coordinated family plan.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="<?= e(base_url('portal/login')) ?>">Sign In to Family Portal <?= icon('arrow') ?></a>
+    </div>
   </div>
 </section>
 <section class="section section-alt">

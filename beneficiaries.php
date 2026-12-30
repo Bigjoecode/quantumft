@@ -13,6 +13,9 @@ require __DIR__ . '/includes/header.php';
     <span class="eyebrow">Considering Beneficiaries</span>
     <h1>The trust exists for the family. <em class="accent" style="font-style:italic">Plan for every member of it.</em></h1>
     <p class="lead">Choosing beneficiaries is the most personal part of a family trust. These are the questions we work through with every settlor, so the trust provides for each person fairly, wisely and for as long as it is meant to.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="<?= e(base_url('portal/login')) ?>">Sign In to Family Portal <?= icon('arrow') ?></a>
+    </div>
   </div>
 </section>
 

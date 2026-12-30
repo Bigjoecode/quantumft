@@ -14,6 +14,9 @@ require __DIR__ . '/includes/header.php';
     <span class="eyebrow">Proposed Wealth Structure</span>
     <h1>How the family trust is structured</h1>
     <p class="lead">One family trust sits at the top. Each class of asset sits beneath it, in the entity best suited to its purpose and risk. Every benefit flows to the family beneficiaries.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="<?= e(base_url('portal/login')) ?>">Sign In to Family Portal <?= icon('arrow') ?></a>
+    </div>
   </div>
 </section>
 

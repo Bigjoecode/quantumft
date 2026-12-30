@@ -13,6 +13,9 @@ require __DIR__ . '/includes/header.php';
     <span class="eyebrow">ASSET OWNERSHIP</span>
     <h1>Real Estate LLCs</h1>
     <p class="lead">Property ownership and management beneath the family trust.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="<?= e(base_url('portal/login')) ?>">Sign In to Family Portal <?= icon('arrow') ?></a>
+    </div>
   </div>
 </section>
 <section class="section section-alt">

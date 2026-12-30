@@ -12,6 +12,9 @@ require __DIR__ . '/includes/header.php';
     <span class="eyebrow">ASSET OWNERSHIP</span>
     <h1>Business Holdings</h1>
     <p class="lead">Business interests and companies organized beneath the family trust.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="<?= e(base_url('portal/login')) ?>">Sign In to Family Portal <?= icon('arrow') ?></a>
+    </div>
   </div>
 </section>
 <section class="section section-alt">
