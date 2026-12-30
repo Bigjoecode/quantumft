@@ -87,6 +87,9 @@ form.inline { margin: 0; }
 .badge-contacted { color: var(--cool); border-color: #c0cef255; background: #c0cef214; }
 .badge-closed { color: var(--ok); border-color: #6ee7b755; background: #6ee7b712; }
 .badge-spam { color: var(--muted); border-color: var(--line-2); background: #ffffff08; }
+.badge-pending_review { color: var(--warn); border-color: #fcd34d55; background: #fcd34d12; }
+.badge-approved, .badge-active { color: var(--ok); border-color: #6ee7b755; background: #6ee7b712; }
+.badge-rejected, .badge-disabled { color: var(--muted); border-color: var(--line-2); background: #ffffff08; }
 
 .bar-row { margin-bottom: .8rem; }
 .bar-label { display: flex; justify-content: space-between; font-size: .88rem; margin-bottom: .3rem; }

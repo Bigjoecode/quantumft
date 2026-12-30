@@ -18,6 +18,9 @@ function admin_head(string $title, string $active = '', ?array $u = null): void
         'announcements' => ['Announcements', 'announcements.php', 'clock'],
     ];
     if ($u && $u['role'] === 'admin') {
+        $nav['-digital-assets'] = 'Digital Assets';
+        $nav['payment-methods'] = ['Payment Methods', 'payment-methods.php', 'wallet'];
+        $nav['deposit-requests'] = ['Deposit Requests', 'deposit-requests.php', 'coins'];
         $nav['-staff'] = 'Administration';
         $nav['users'] = ['Staff Users', 'users.php', 'shield'];
     }
@@ -68,7 +71,8 @@ function admin_foot(): void
 </main>
 <script>
 document.querySelectorAll('[data-confirm]').forEach(function (el) {
-  el.addEventListener('submit', function (ev) { if (!confirm(el.dataset.confirm)) ev.preventDefault(); });
+  var eventName = el.matches('form') ? 'submit' : 'click';
+  el.addEventListener(eventName, function (ev) { if (!confirm(el.dataset.confirm)) ev.preventDefault(); });
 });
 </script>
 </body>

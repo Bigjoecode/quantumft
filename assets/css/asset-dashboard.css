@@ -387,3 +387,40 @@
   .asset-deposit-address-card { gap: 8px; padding: 11px; }
   .asset-deposit-address-card code { font-size: .65rem; }
 }
+
+.asset-deposit-live-grid { grid-template-columns: minmax(0, 1.15fr) minmax(300px, .95fr); }
+.asset-deposit-live-form { display: grid; gap: 16px; margin-top: 22px; }
+.asset-deposit-live-form label { display: grid; gap: 7px; color: #d3dfef; font-size: .84rem; }
+.asset-deposit-live-form label small { color: #8da5c0; font-size: .68rem; }
+.asset-deposit-live-form input, .asset-deposit-live-form select { width: 100%; min-width: 0; min-height: 48px; padding: 0 13px; border: 1px solid #ffffff1c; border-radius: 10px; color: #edf5ff; background: #09121e; font: .84rem var(--sans); }
+.asset-deposit-live-form input[type="file"] { display: block; height: auto; padding: 11px; }
+.asset-deposit-live-form input:focus, .asset-deposit-live-form select:focus { outline: 2px solid #00d9ff70; outline-offset: 1px; }
+.asset-deposit-live-form .asset-action-primary { justify-self: start; min-height: 48px; display: inline-flex; align-items: center; gap: 9px; padding: 0 18px; border: 0; border-radius: 10px; color: #06111b; background: linear-gradient(100deg, #9a7bff, #8064ed); font-weight: 700; cursor: pointer; }
+.asset-deposit-live-form .asset-action-primary:disabled { opacity: .5; cursor: not-allowed; }
+.asset-deposit-optional { color: #8296ad; font-size: .68rem; font-weight: 400; }
+.asset-deposit-details { align-self: start; min-width: 0; padding: clamp(20px, 2vw, 30px); border: 1px solid #ffffff12; border-radius: 21px; background: linear-gradient(145deg, #111a29, #0a111b); }
+.asset-deposit-details > h2 { margin: 8px 0 18px; color: #f2f7ff; font-size: clamp(1.35rem, 2vw, 1.8rem); }
+.asset-deposit-amount-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.asset-deposit-amount-grid > div { min-width: 0; display: grid; gap: 7px; padding: 13px; border: 1px solid #ffffff0c; border-radius: 10px; background: #080e17; }
+.asset-deposit-amount-grid small { color: #8da5c0; font-size: .66rem; }
+.asset-deposit-amount-grid strong { color: #eef6ff; font: 600 1rem var(--mono); overflow-wrap: anywhere; }
+.asset-deposit-network { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 14px 0; border-top: 1px solid #ffffff12; border-bottom: 1px solid #ffffff12; color: #91a8c2; font-size: .73rem; }
+.asset-deposit-network strong { color: #edf5ff; font-weight: 500; text-align: right; }
+.asset-deposit-qr { min-height: 135px; display: grid; place-items: center; margin: 16px 0; border: 1px dashed #ffffff1a; border-radius: 11px; color: #7890aa; background: #080e17; font-size: .7rem; text-align: center; }
+.asset-deposit-address-label { display: grid; gap: 8px; color: #91a8c2; font-size: .68rem; }
+.asset-deposit-address-label code { display: block; padding: 12px; border: 1px solid #ffffff0c; border-radius: 9px; color: #edf5ff; background: #080e17; font: .69rem/1.55 var(--mono); overflow-wrap: anywhere; user-select: all; }
+.asset-deposit-copy { min-height: 42px; margin-top: 10px; padding: 0 15px; border: 1px solid #ffffff14; border-radius: 9px; color: #b9c7d8; background: #ffffff05; font-weight: 650; cursor: pointer; }
+.asset-deposit-copy:disabled { opacity: .45; cursor: not-allowed; }
+.asset-deposit-instructions { margin: 11px 0 0; color: #91a8c2; font-size: .7rem; line-height: 1.55; }
+.asset-deposit-review { display: grid; gap: 7px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #ffffff12; }
+.asset-deposit-review span, .asset-deposit-review small { color: #8296ad; font-size: .66rem; }
+.asset-deposit-review strong { color: #d8c5ff; font-size: .77rem; }
+@media (max-width: 1180px) { .asset-deposit-live-grid { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .asset-deposit-live-grid { gap: 12px; }
+  .asset-deposit-live-form { gap: 13px; margin-top: 17px; }
+  .asset-deposit-live-form .asset-action-primary { width: 100%; justify-content: center; }
+  .asset-deposit-details { padding: 17px; border-radius: 16px; }
+  .asset-deposit-qr { min-height: 105px; }
+  .asset-deposit-address-label code { font-size: .63rem; }
+}

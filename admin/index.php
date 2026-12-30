@@ -1,7 +1,9 @@
 <?php
 require_once __DIR__ . '/_boot.php';
+require_once __DIR__ . '/../digital-assets/_payments.php';
 $u = require_login();
 $pdo = db();
+$pendingDigitalDeposits = digital_payments_ready() ? (int) $pdo->query("SELECT COUNT(*) FROM digital_deposit_requests WHERE status = 'pending_review'")->fetchColumn() : 0;
 
 $counts = $pdo->query("SELECT
     SUM(status = 'new') AS new_count,
@@ -26,6 +28,7 @@ admin_head('Dashboard', 'dashboard', $u);
   <a class="stat" href="<?= e(admin_url('news.php')) ?>"><span>Articles live</span><strong><?= $news ?></strong></a>
   <a class="stat<?= open_request_count() ? ' stat-hot' : '' ?>" href="<?= e(admin_url('requests.php')) ?>"><span>Open family requests</span><strong><?= open_request_count() ?></strong></a>
   <a class="stat" href="<?= e(admin_url('members.php')) ?>"><span>Family members</span><strong><?= (int) $pdo->query('SELECT COUNT(*) FROM members WHERE active = 1')->fetchColumn() ?></strong></a>
+  <a class="stat<?= $pendingDigitalDeposits ? ' stat-hot' : '' ?>" href="<?= e(admin_url('deposit-requests.php')) ?>"><span>Digital deposits pending review</span><strong><?= $pendingDigitalDeposits ?></strong></a>
 </div>
 
 <div class="cols">

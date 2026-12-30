@@ -1,21 +1,23 @@
 <?php
-require_once __DIR__ . '/_account.php';
-if (!asset_accounts_ready()) { http_response_code(503); exit('The dashboard is temporarily unavailable. Please try again later.'); }
+require_once __DIR__ . '/_payments.php';
+if (!digital_payments_ready()) { http_response_code(503); exit('The dashboard is temporarily unavailable. Please try again later.'); }
 $account = asset_account_require();
-$demoEnabled = !empty($account['demo_mode']) && asset_demo_ready();
-$latestCredits = $demoEnabled ? asset_demo_transactions((int) $account['id'], 'deposit', 4) : [];
-$latestDebits = $demoEnabled ? asset_demo_transactions((int) $account['id'], 'withdrawal', 4) : [];
+$latestCredits = digital_account_ledger_for_account((int) $account['id'], 4);
+$latestDebits = [];
+$portfolioValue = digital_deposit_balance_usd((int) $account['id']);
+$pendingDeposits = digital_deposit_pending_usd((int) $account['id']);
+$todayTransactions = digital_account_ledger_today_count((int) $account['id']);
 $dashboardTitle = 'Dashboard';
 $dashboardActive = 'dashboard';
-$dashboardHolder = $demoEnabled ? 'USER111' : strtoupper((string) ($account['username'] ?? 'USER' . $account['id']));
-$dashboardAccount = $demoEnabled ? 'QFS262845126135' : 'QFS' . str_pad((string) $account['id'], 12, '0', STR_PAD_LEFT);
+$dashboardHolder = strtoupper((string) ($account['username'] ?? 'USER' . $account['id']));
+$dashboardAccount = 'QFS' . str_pad((string) $account['id'], 12, '0', STR_PAD_LEFT);
 $referralLink = 'https://www.qfsblockledger.com?reference=user111';
 require __DIR__ . '/_dashboard-head.php';
 ?>
     <section class="asset-summary-grid" aria-label="Account overview">
       <article class="asset-balance-card">
         <span class="asset-overline">TOTAL PORTFOLIO VALUE</span>
-        <strong class="asset-balance-value">$0.00</strong>
+        <strong class="asset-balance-value">$<?= e(number_format($portfolioValue, 2)) ?></strong>
         <div class="asset-balance-subline"><span>$ &nbsp;USD</span><span><i></i> LIVE</span></div>
         <div class="asset-account-meta">
           <div><span>ACCOUNT</span><strong><?= e($dashboardAccount) ?></strong></div>
@@ -27,9 +29,9 @@ require __DIR__ . '/_dashboard-head.php';
         </div>
       </article>
       <div class="asset-stat-grid">
-        <article class="asset-stat-card stat-green"><span class="asset-stat-icon"><?= icon('wallet') ?></span><strong>$0.00</strong><span>PENDING DEPOSITS</span></article>
+        <article class="asset-stat-card stat-green"><span class="asset-stat-icon"><?= icon('wallet') ?></span><strong>$<?= e(number_format($pendingDeposits, 2)) ?></strong><span>PENDING DEPOSITS</span></article>
         <article class="asset-stat-card stat-red"><span class="asset-stat-icon"><?= icon('bill') ?></span><strong>$0.00</strong><span>PENDING WITHDRAWALS</span></article>
-        <article class="asset-stat-card stat-cyan"><span class="asset-stat-icon"><?= icon('transfer') ?></span><strong>0</strong><span>TODAY'S TRANSACTIONS</span></article>
+        <article class="asset-stat-card stat-cyan"><span class="asset-stat-icon"><?= icon('transfer') ?></span><strong><?= (int) $todayTransactions ?></strong><span>TODAY'S TRANSACTIONS</span></article>
         <article class="asset-stat-card stat-purple"><span class="asset-stat-icon"><?= icon('trend') ?></span><strong>0</strong><span>RUNNING FDR</span></article>
         <article class="asset-stat-card stat-blue"><span class="asset-stat-icon"><?= icon('piggy') ?></span><strong>0</strong><span>RUNNING DPS</span></article>
       </div>
@@ -89,7 +91,7 @@ require __DIR__ . '/_dashboard-head.php';
         <section class="asset-panel asset-mini-activity">
           <div class="asset-panel-heading"><span class="asset-panel-mark"><?= icon($activityIcon) ?></span><h2><?= e($activityTitle) ?></h2><a href="<?= e(asset_account_url('transactions.php')) ?>">View All <?= icon('arrow') ?></a></div>
           <div class="asset-ledger-head"><span>TRX</span><span>DATE</span><span>AMOUNT</span></div>
-          <?php if ($activityRows): ?><div class="asset-ledger-rows"><?php foreach ($activityRows as $activity): ?><div class="asset-ledger-row"><span><strong><?= e($activity['reference']) ?></strong><small>SIMULATED</small></span><span><?= e(date('M j, Y g:i A', strtotime($activity['created_at']))) ?></span><b><?= e(number_format((float) $activity['amount'], 2) . ' ' . $activity['wallet']) ?></b></div><?php endforeach; ?></div><?php else: ?><div class="asset-activity-empty"><strong>No transactions yet</strong></div><?php endif; ?>
+          <?php if ($activityRows): ?><div class="asset-ledger-rows"><?php foreach ($activityRows as $activity): ?><div class="asset-ledger-row"><span><strong><?= e($activity['reference']) ?></strong><small><?= e($activity['details']) ?></small></span><span><?= e(date('M j, Y g:i A', strtotime($activity['created_at']))) ?></span><b><?= e('$' . number_format((float) $activity['amount_usd'], 2) . ' USD') ?></b></div><?php endforeach; ?></div><?php else: ?><div class="asset-activity-empty"><strong><?= $activityTitle === 'Latest Debits' ? 'No debits yet' : 'No verified deposits yet' ?></strong></div><?php endif; ?>
         </section>
       <?php endforeach; ?>
     </section>

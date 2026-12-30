@@ -1,15 +1,15 @@
 <?php
-require_once __DIR__ . '/_account.php';
-if (!asset_accounts_ready()) { http_response_code(503); exit('The account workspace is temporarily unavailable. Please try again later.'); }
+require_once __DIR__ . '/_payments.php';
+if (!digital_payments_ready()) { http_response_code(503); exit('The account workspace is temporarily unavailable. Please try again later.'); }
 $account = asset_account_require();
 $dashboardScreens = [
-    'deposit' => ['title' => 'Deposit History', 'icon' => 'coins', 'status' => 'No records', 'description' => 'Review deposit requests and their current status. No deposit records are connected to this demo account.', 'note' => 'Contact the Digital Asset Office to discuss the authorized funding and custody process.', 'columns' => ['TRX No.', 'Wallet', 'Amount', 'Charge', 'After Charge', 'Initiated At', 'Method', 'Status'], 'action' => ['Start Deposit', 'deposit-now.php']],
+    'deposit' => ['title' => 'Deposit Requests', 'icon' => 'coins', 'status' => 'No requests', 'description' => 'Track deposit requests and administrator review status.', 'note' => 'Funds are credited to the account only after an administrator verifies the payment.', 'action' => ['Start a deposit', 'deposit-now.php']],
     'wallets' => ['title' => 'Wallets', 'icon' => 'wallet', 'status' => 'Policy list only', 'description' => 'The investment policy lists approved asset types. This page does not contain wallet addresses, private keys, balances, or personal holdings.', 'note' => 'Wallet access and key control are coordinated separately by the trustees and custodian.'],
     'withdraw' => ['title' => 'Withdrawal History', 'icon' => 'arrow', 'status' => 'No records', 'description' => 'Review withdrawal requests and their current status. No withdrawal records are connected to this demo account.', 'note' => 'For trust distributions, contact the trustees through the Digital Asset Office.', 'columns' => ['TRX No.', 'Amount', 'Charge', 'After Charge', 'Initiated At', 'Method', 'Status', 'Action'], 'action' => ['Request Withdrawal', 'withdraw-now.php']],
     'transfer' => ['title' => 'Transfer History', 'icon' => 'layers', 'status' => 'No records', 'description' => 'Review transfer activity. Transfers are not connected to this demo account.', 'note' => 'Trust asset movements require the trustees’ approved process and custodian controls.', 'columns' => ['TRX No.', 'Wallet', 'Time', 'Recipient', 'Account No.', 'Bank', 'Amount', 'Charge'], 'action' => ['New Transfer', 'transfer-now.php']],
     'fdr' => ['title' => 'My FDR List', 'icon' => 'chart', 'status' => 'No plans', 'description' => 'Review Fixed Deposit Receipt plans associated with your account. No plans are connected to this demo account.', 'note' => 'Plan applications and financial terms are not enabled in this portal.', 'columns' => ['FDR No.', 'Rate', 'Amount', 'Installment', 'Next Installment', 'Lock In Period', 'Status', 'Opened At'], 'action' => ['View FDR Plans', 'fdr-plans.php']],
     'dps' => ['title' => 'My DPS List', 'icon' => 'coins', 'status' => 'No plans', 'description' => 'Review Deposit Pension Scheme plans associated with your account. No plans are connected to this demo account.', 'note' => 'Plan applications and financial terms are not enabled in this portal.', 'columns' => ['DPS No.', 'Rate', 'Per Installment', 'Total', 'Given', 'Next Installment', 'DPS Amount', 'Maturity Amount'], 'action' => ['View DPS Plans', 'dps-plans.php']],
-    'transactions' => ['title' => 'Transactions', 'icon' => 'doc', 'status' => 'No activity', 'description' => 'There are no transaction records available for this account.', 'note' => 'Trust custody activity is recorded through the trustees and custodian, outside this portal.', 'columns' => ['TRX No.', 'Wallet', 'Time', 'Amount', 'Post Balance', 'Details']],
+    'transactions' => ['title' => 'Transactions', 'icon' => 'doc', 'status' => 'No activity', 'description' => 'Review deposits verified by an administrator and credited to your account.', 'note' => 'Only approved deposit requests appear as credited transactions.', 'columns' => ['TRX No.', 'Asset', 'Time', 'Amount', 'Post Balance', 'Details']],
     'statement' => ['title' => 'Statement', 'icon' => 'doc', 'status' => 'Demo history', 'description' => 'Filter the simulated activity recorded for this demo account.', 'note' => 'These records are examples only and do not represent real account activity.'],
     'referral' => ['title' => 'Referral', 'icon' => 'users', 'status' => 'Not enabled', 'description' => 'Referral links and referral tracking are not enabled for this account.', 'note' => 'Contact the office if you have a question about referrals.'],
     'support' => ['title' => 'Support', 'icon' => 'mail', 'status' => 'Office contact', 'description' => 'Reach the Digital Asset Office for help with your account or questions about trust custody.', 'note' => 'Do not send passwords, recovery phrases, or private keys by email.'],
@@ -18,27 +18,35 @@ $dashboardScreens = [
 ];
 $screen = $dashboardScreens[$dashboardScreen] ?? null;
 if (!$screen) { http_response_code(404); exit('Account page not found.'); }
-$demoEnabled = !empty($account['demo_mode']) && asset_demo_ready();
+$demoEnabled = !in_array($dashboardScreen, ['deposit', 'transactions'], true) && !empty($account['demo_mode']) && asset_demo_ready();
+$depositRequests = $dashboardScreen === 'deposit' ? digital_deposit_requests_for_account((int) $account['id']) : [];
+$ledgerRows = $dashboardScreen === 'transactions' ? digital_account_ledger_for_account((int) $account['id'], 100) : [];
+$depositNotice = $_SESSION['digital_deposit_notice'] ?? null;
+unset($_SESSION['digital_deposit_notice']);
+if ($dashboardScreen === 'deposit') {
+    $pendingCount = count(array_filter($depositRequests, static fn(array $request): bool => $request['status'] === 'pending_review'));
+    $screen['status'] = $pendingCount ? $pendingCount . ' pending review' : count($depositRequests) . (count($depositRequests) === 1 ? ' request' : ' requests');
+    $screen['description'] = $depositRequests ? 'Review your submitted deposit requests and their current administrator status.' : 'You have not submitted any deposit requests yet.';
+}
 $demoNotice = $_SESSION['asset_demo_notice'] ?? null;
 unset($_SESSION['asset_demo_notice']);
-$demoKinds = ['deposit' => 'deposit', 'withdraw' => 'withdrawal', 'transfer' => 'transfer', 'fdr' => 'fdr', 'dps' => 'dps'];
+$demoKinds = ['withdraw' => 'withdrawal', 'transfer' => 'transfer', 'fdr' => 'fdr', 'dps' => 'dps'];
 $rows = [];
-if ($demoEnabled && isset($demoKinds[$dashboardScreen])) {
+if ($dashboardScreen === 'transactions') {
+    $screen['status'] = count($ledgerRows) . (count($ledgerRows) === 1 ? ' transaction' : ' transactions');
+    $screen['description'] = $ledgerRows ? 'Review deposits verified by an administrator and credited to your account.' : 'No verified deposits have been credited to this account.';
+} elseif ($demoEnabled && isset($demoKinds[$dashboardScreen])) {
     $rows = asset_demo_transactions((int) $account['id'], $demoKinds[$dashboardScreen]);
-} elseif ($demoEnabled && in_array($dashboardScreen, ['transactions', 'statement'], true)) {
+} elseif ($demoEnabled && $dashboardScreen === 'statement') {
     $rows = asset_demo_transactions((int) $account['id']);
 }
-if ($demoEnabled && in_array($dashboardScreen, ['transactions', 'statement'], true) && !empty($_GET['type'])) {
+if ($demoEnabled && $dashboardScreen === 'statement' && !empty($_GET['type'])) {
     $filterType = (string) $_GET['type'];
     $rows = array_values(array_filter($rows, static fn(array $row): bool => $row['kind'] === $filterType));
 }
-if ($demoEnabled && !empty($_GET['date']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $_GET['date'])) {
+if ($demoEnabled && $dashboardScreen === 'statement' && !empty($_GET['date']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $_GET['date'])) {
     $filterDate = (string) $_GET['date'];
     $rows = array_values(array_filter($rows, static fn(array $row): bool => substr($row['created_at'], 0, 10) === $filterDate));
-}
-if ($demoEnabled && $dashboardScreen === 'transactions' && !empty($_GET['remark'])) {
-    $remark = mb_strtolower(trim((string) $_GET['remark']));
-    $rows = array_values(array_filter($rows, static fn(array $row): bool => str_contains(mb_strtolower($row['details'] . ' ' . $row['reference']), $remark)));
 }
 if ($demoEnabled && $dashboardScreen === 'statement') {
     foreach (['from' => 'start', 'to' => 'end'] as $key => $direction) {
@@ -53,12 +61,6 @@ if ($demoEnabled && $dashboardScreen === 'statement') {
             $rows = array_values(array_filter($rows, static fn(array $row): bool => $bound === 'min' ? (float) $row['amount'] >= $value : (float) $row['amount'] <= $value));
         }
     }
-}
-if ($demoEnabled && $dashboardScreen === 'transactions') {
-    $screen['status'] = count($rows) . (count($rows) === 1 ? ' demo entry' : ' demo entries');
-    $screen['description'] = $rows
-        ? 'Review the simulated transactions recorded for this demo account. These entries do not represent real funds or balances.'
-        : 'No simulated transactions match the selected filters.';
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $dashboardScreen === 'wallets') {
     if (!$demoEnabled) {
@@ -86,12 +88,17 @@ require __DIR__ . '/_dashboard-head.php';
           <div><span class="asset-overline">ACCOUNT WORKSPACE</span><h2><?= e($screen['title']) ?></h2></div>
           <span class="asset-screen-status"><?= e($screen['status']) ?></span>
         </div>
-        <?php if ($demoEnabled): ?><div class="asset-demo-banner"><?= icon('shield') ?><span>DEMO MODE · Sample records only; no real funds or balances.</span></div><?php endif; ?>
+        <?php if ($demoEnabled && $dashboardScreen !== 'deposit'): ?><div class="asset-demo-banner"><?= icon('shield') ?><span>DEMO MODE · Sample records only; no real funds or balances.</span></div><?php endif; ?>
         <?php if (!empty($demoNotice)): ?><div class="asset-demo-result"><strong>Demo activity recorded</strong><span><?= e((string) $demoNotice) ?></span><a href="<?= e(asset_account_url('transactions.php')) ?>">View history <?= icon('arrow') ?></a></div><?php endif; ?>
+        <?php if ($depositNotice): ?><div class="asset-demo-result"><strong>Deposit request submitted</strong><span><?= e((string) $depositNotice) ?> · Pending administrator review.</span><a href="<?= e(asset_account_url('deposit.php')) ?>">View request <?= icon('arrow') ?></a></div><?php endif; ?>
         <?php if (!empty($walletError)): ?><div class="asset-demo-error" role="alert"><?= e($walletError) ?></div><?php endif; ?>
         <p class="asset-screen-description"><?= e($screen['description']) ?></p>
 
-        <?php if ($dashboardScreen === 'wallets'): ?>
+        <?php if ($dashboardScreen === 'deposit'): ?>
+          <?php if ($depositRequests): ?><div class="asset-empty-table"><div class="asset-table-head" style="grid-template-columns:repeat(5,minmax(130px,1fr))"><span>Request</span><span>Method</span><span>Amount requested</span><span>Submitted</span><span>Status</span></div><div class="asset-table-rows">
+            <?php foreach ($depositRequests as $request): ?><div class="asset-table-row" style="grid-template-columns:repeat(5,minmax(130px,1fr))"><span><?= e($request['request_no']) ?></span><span><?= e($request['method_name'] . ' · ' . $request['asset_symbol']) ?><small><?= e($request['network']) ?></small></span><span><?= e('$' . number_format((float) $request['amount_usd'], 2) . ' USD') ?><?= $request['credited_amount_usd'] !== null ? '<small>Credited: $' . e(number_format((float) $request['credited_amount_usd'], 2)) . ' USD</small>' : '' ?></span><span><?= e(date('M j, Y g:i A', strtotime($request['created_at']))) ?></span><span><?= e(match ($request['status']) { 'approved' => 'Approved', 'rejected' => 'Rejected', default => 'Pending review' }) ?><?= $request['review_note'] !== '' ? '<small>' . e($request['review_note']) . '</small>' : '' ?></span></div><?php endforeach; ?>
+          </div></div><?php else: ?><div class="asset-activity-empty"><strong>No deposit requests yet</strong><p>Start a deposit to submit your payment proof for administrator review.</p></div><?php endif; ?>
+        <?php elseif ($dashboardScreen === 'wallets'): ?>
           <div class="asset-policy-list">
             <?php foreach ([['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound']] as [$ticker, $name]): ?>
               <?php $hasWallet = in_array($ticker, array_column($walletRows, 'currency'), true); ?>
@@ -99,8 +106,11 @@ require __DIR__ . '/_dashboard-head.php';
             <?php endforeach; ?>
           </div>
           <?php if ($demoEnabled): ?><form class="asset-wallet-create" method="post"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><label>Currency<select name="currency"><option>USD</option><option>EUR</option><option>GBP</option></select></label><button class="asset-action-primary" type="submit"><?= icon('coins') ?>New Wallet</button></form><?php else: ?><button class="asset-action-secondary asset-disabled-action" type="button" disabled><?= icon('coins') ?>New Wallet</button><?php endif; ?>
+        <?php elseif ($dashboardScreen === 'transactions'): ?>
+          <div class="asset-empty-table"><div class="asset-table-head" style="grid-template-columns:repeat(6,minmax(110px,1fr))"><?php foreach ($screen['columns'] as $column): ?><span><?= e($column) ?></span><?php endforeach; ?></div>
+            <?php if ($ledgerRows): ?><div class="asset-table-rows"><?php foreach ($ledgerRows as $row): ?><div class="asset-table-row" style="grid-template-columns:repeat(6,minmax(110px,1fr))"><span><?= e($row['reference']) ?></span><span><?= e($row['asset_symbol']) ?></span><span><?= e(date('M j, Y g:i A', strtotime($row['created_at']))) ?></span><span><?= e('$' . number_format((float) $row['amount_usd'], 2) . ' USD') ?></span><span>—</span><span><?= e($row['details']) ?></span></div><?php endforeach; ?></div><?php else: ?><div class="asset-table-empty">No verified deposit transactions yet</div><?php endif; ?>
+          </div>
         <?php elseif (isset($screen['columns'])): ?>
-          <?php if ($dashboardScreen === 'transactions' && $demoEnabled): ?><form class="asset-filter-bar" method="get"><label>Date<input type="date" name="date" value="<?= e((string) ($_GET['date'] ?? '')) ?>"></label><label>Type<select name="type"><option value="">All</option><?php foreach (['deposit','withdrawal','transfer','fdr','dps'] as $kind): ?><option value="<?= e($kind) ?>"<?= (($_GET['type'] ?? '') === $kind) ? ' selected' : '' ?>><?= e(ucfirst($kind)) ?></option><?php endforeach; ?></select></label><label>Remark<input type="text" name="remark" value="<?= e((string) ($_GET['remark'] ?? '')) ?>" placeholder="Search remark"></label><button type="submit">Filter</button></form><?php endif; ?>
           <div class="asset-empty-table"><div class="asset-table-head" style="grid-template-columns:repeat(<?= count($screen['columns']) ?>,minmax(100px,1fr))"><?php foreach ($screen['columns'] as $column): ?><span><?= e($column) ?></span><?php endforeach; ?></div>
             <?php if ($rows): ?><div class="asset-table-rows"><?php foreach ($rows as $row): ?>
               <?php if ($dashboardScreen === 'deposit'): $cells = [$row['reference'], $row['wallet'], number_format((float) $row['amount'], 2) . ' ' . $row['wallet'], '—', '—', date('M j, Y g:i A', strtotime($row['created_at'])), $row['details'] ?: 'Demo', 'SIMULATED'];
