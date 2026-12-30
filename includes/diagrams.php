@@ -7,32 +7,34 @@ function diagram_structure(string $j): string
         'title' => 'U.S. Family Trust',
         'sub'   => 'Central estate and wealth planning structure',
         'cells' => [
-            ['home',      'Real Estate LLCs', 'Property ownership and management'],
-            ['wallet',    'Digital Assets',   'XRP, XLM, BTC and USDT'],
-            ['chart',     'Investments',      'Shares, bonds and portfolios'],
-            ['briefcase', 'Business Holdings','Business interests and companies'],
+            ['home',      'Real Estate LLCs', 'Property ownership and management', 'real-estate.php'],
+            ['wallet',    'Digital Assets',   'XRP, XLM, BTC and USDT', 'digital-assets/index.php'],
+            ['chart',     'Investments',      'Shares, bonds and portfolios', 'investments.php'],
+            ['briefcase', 'Business Holdings','Business interests and companies', 'business-holdings.php'],
         ],
     ];
 
     ob_start(); ?>
     <div class="diagram">
-      <div class="dg-node is-root">
+      <a class="dg-node is-root" href="<?= e(base_url('structure.php')) ?>" aria-label="Explore the U.S. Family Trust structure">
         <?= icon('bank', 'ic ic-lg') ?>
         <h3><?= e($d['title']) ?></h3>
         <p><?= e($d['sub']) ?></p>
-      </div>
+      </a>
       <div class="dg-arrow"><?= icon('down') ?></div>
       <div class="dg-grid">
-        <?php foreach ($d['cells'] as [$ic, $h, $p]): ?>
-          <div class="dg-cell"><?= icon($ic) ?><h4><?= e($h) ?></h4><p><?= e($p) ?></p></div>
+        <?php foreach ($d['cells'] as [$ic, $h, $p, $href]): ?>
+          <a class="dg-cell" href="<?= e(base_url($href)) ?>" aria-label="Explore <?= e($h) ?>">
+            <?= icon($ic) ?><h4><?= e($h) ?></h4><p><?= e($p) ?></p>
+          </a>
         <?php endforeach; ?>
       </div>
       <div class="dg-arrow"><?= icon('down') ?></div>
-      <div class="dg-node is-benef">
+      <a class="dg-node is-benef" href="<?= e(base_url('beneficiaries.php')) ?>" aria-label="Explore family beneficiaries">
         <?= icon('tree', 'ic ic-lg') ?>
         <h3>Family Beneficiaries</h3>
         <p>Present and future generations</p>
-      </div>
+      </a>
     </div>
     <?php return (string) ob_get_clean();
 }

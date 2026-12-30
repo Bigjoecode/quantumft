@@ -302,6 +302,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- Structure diagram ---------- */
 .diagram { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1rem, 2.6vw, 1.8rem); background: #ffffff03; }
 .dg-node { border-radius: 16px; padding: 1.4rem 1.2rem; text-align: center; background: linear-gradient(180deg, #ffffff0c, #ffffff04); border: 1px solid var(--line-2); position: relative; }
+.dg-node[href], .dg-cell[href] { display: block; color: inherit; text-decoration: none; cursor: pointer; }
+.dg-node[href]:focus-visible, .dg-cell[href]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.dg-node[href]:hover { border-color: var(--accent-line); }
 .dg-node h3 { font-size: clamp(1.2rem, 2.2vw, 1.55rem); margin-bottom: .25rem; }
 .dg-node p { color: var(--muted); margin: 0; font-size: .9rem; }
 .dg-node .ic-lg { margin: 0 auto .6rem; color: var(--accent); }

@@ -92,7 +92,7 @@ require __DIR__ . '/includes/header.php';
 <section class="section" style="padding-top:0">
   <div class="container">
     <div class="cta-band reveal">
-      <div><h2>Design your family's structure</h2><p>Our trustees and counsel will map your assets in both countries and propose a structure that fits.</p></div>
+      <div><h2>Design your family's structure</h2><p>Our trustees and counsel will map your assets and propose a structure suited to your family's goals.</p></div>
       <a class="btn btn-primary" href="<?= e(base_url('contact.php')) ?>">Start the Conversation <?= icon('arrow') ?></a>
     </div>
   </div>
