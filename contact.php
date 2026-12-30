@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($old['name'] === '' || mb_strlen($old['name']) > 120)          $errors[] = 'Please enter your name.';
     if (!filter_var($old['email'], FILTER_VALIDATE_EMAIL))           $errors[] = 'Please enter a valid email address.';
     if (mb_strlen($old['phone']) > 40)                               $errors[] = 'Phone number is too long.';
-    if (!in_array($old['country'], ['United States', 'Nigeria', 'Other'], true)) $errors[] = 'Please choose your country.';
+    if (!in_array($old['country'], ['United States', 'Other'], true)) $errors[] = 'Please choose your country.';
     if (mb_strlen($old['message']) < 10 || mb_strlen($old['message']) > 4000) $errors[] = 'Please write a short message (10–4000 characters).';
     if (empty($_POST['consent']))                                    $errors[] = 'Please confirm you have read the notice.';
 
@@ -94,7 +94,7 @@ require __DIR__ . '/includes/header.php';
             <label for="country">Country of residence</label>
             <select id="country" name="country" required>
               <option value="">Select…</option>
-              <?php foreach (['United States', 'Nigeria', 'Other'] as $c): ?>
+              <?php foreach (['United States', 'Other'] as $c): ?>
                 <option<?= $old['country'] === $c ? ' selected' : '' ?>><?= e($c) ?></option>
               <?php endforeach; ?>
             </select>
@@ -111,7 +111,7 @@ require __DIR__ . '/includes/header.php';
       <ul class="ticks" style="margin:1.2rem 0 2rem">
         <li><span><strong>Email:</strong> <a class="accent" href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a></span></li>
         <li><span><strong>Phone:</strong> <?= e(CONTACT_PHONE) ?></span></li>
-        <li><span><strong>Offices:</strong> <?= e(OFFICE_US) ?> · <?= e(OFFICE_NG) ?></span></li>
+        <li><span><strong>Office:</strong> <?= e(OFFICE_US) ?></span></li>
       </ul>
       <div class="callout">
         <?= icon('lock') ?>

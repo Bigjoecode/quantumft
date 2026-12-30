@@ -8,7 +8,6 @@ $fields = [
     'contact_email' => ['Main contact email', 'email', 'Shown in the footer and contact pages.'],
     'contact_phone' => ['Main phone number', 'text', ''],
     'office_us'     => ['U.S. office label', 'text', 'Short label used in the footer, e.g. "New York Office".'],
-    'office_ng'     => ['Nigeria office label', 'text', 'e.g. "Lagos, Nigeria Office".'],
 ];
 $mailModes = [
     'log'  => 'Save to a file (testing) – emails are written to data/mail-outbox, nothing is sent',

@@ -4,7 +4,7 @@ require __DIR__ . '/../includes/legal-parts.php';
 $site = 'legal';
 $active = 'attorneys';
 $pageTitle = 'Our Attorneys';
-$pageDesc = 'Meet the trust and estate attorneys of QFT Legal, serving families in the United States and Nigeria.';
+$pageDesc = 'Meet the trust and estate attorneys of QFT Legal, serving families in the United States.';
 require __DIR__ . '/../includes/header.php';
 ?>
 
@@ -13,7 +13,7 @@ require __DIR__ . '/../includes/header.php';
     <div class="crumbs"><a href="<?= e(base_url('legal/index.php')) ?>">Home</a> / Attorneys</div>
     <span class="eyebrow">Our Attorneys</span>
     <h1>Meet the attorneys <em style="font-style:italic">behind your family's plan</em></h1>
-    <p class="lead">A coordinated team of U.S. and Nigerian counsel, each focused on part of the family trust: the deed, the entities, the tax filings and the digital assets.</p>
+    <p class="lead">A coordinated team of U.S. counsel, each focused on part of the family trust: the deed, the entities, the tax filings and the digital assets.</p>
   </div>
 </section>
 
@@ -37,7 +37,7 @@ require __DIR__ . '/../includes/header.php';
     </div>
     <div class="grid grid-3">
       <div class="card reveal"><div class="icon-box"><?= icon('user') ?></div><h3>A lead attorney</h3><p>Every family has one responsible attorney, who coordinates every specialist on the matter.</p></div>
-      <div class="card reveal"><div class="icon-box"><?= icon('globe') ?></div><h3>Both jurisdictions</h3><p>U.S. and Nigerian counsel review the plan together, so it works in both legal systems.</p></div>
+      <div class="card reveal"><div class="icon-box"><?= icon('globe') ?></div><h3>State-law coordination</h3><p>Counsel coordinates trust, property and estate planning across the states that apply.</p></div>
       <div class="card reveal"><div class="icon-box"><?= icon('lock') ?></div><h3>Confidential</h3><p>Family matters are handled under strict confidentiality and professional privilege.</p></div>
     </div>
   </div>

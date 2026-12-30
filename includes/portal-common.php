@@ -130,7 +130,7 @@ function fmt_money(?string $amount, string $currency): string
     if ($amount === null || $amount === '') {
         return '—';
     }
-    return ($currency === 'NGN' ? '₦' : '$') . number_format((float) $amount, 2);
+    return '$' . number_format((float) $amount, 2);
 }
 
 function request_badge(string $s): string

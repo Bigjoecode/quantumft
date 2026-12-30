@@ -3,7 +3,7 @@ require __DIR__ . '/includes/config.php';
 $site = 'trust';
 $active = '';
 $pageTitle = 'Privacy Policy';
-$pageDesc = 'How ' . SITE_NAME . ' collects, uses, stores and protects personal information, in the United States and Nigeria.';
+$pageDesc = 'How ' . SITE_NAME . ' collects, uses, stores and protects personal information in the United States.';
 $updated = 'December 25, 2026';
 
 $sections = [
@@ -14,7 +14,6 @@ $sections = [
     'cookies'   => 'Cookies',
     'third'     => 'Third-party services',
     'share'     => 'Who we share it with',
-    'transfers' => 'U.S.–Nigeria transfers',
     'retention' => 'How long we keep it',
     'security'  => 'Security',
     'rights'    => 'Your rights',
@@ -44,7 +43,7 @@ require __DIR__ . '/includes/header.php';
 
     <div class="prose privacy-body">
       <h2 id="who">Who we are</h2>
-      <p>This website is operated by the trustees of <?= e(SITE_NAME) ?> ("the Trust", "we", "us"), a private family trust with offices in the United States and Nigeria. The trustees decide how personal information collected through this website is used and are responsible for it. In Nigeria, the trustees act as the "data controller" under the Nigeria Data Protection Act 2023 (NDPA).</p>
+      <p>This website is operated by the trustees of <?= e(SITE_NAME) ?> ("the Trust", "we", "us"), a private family trust based in the United States. The trustees decide how personal information collected through this website is used and are responsible for it.</p>
 
       <h2 id="collect">What we collect</h2>
       <h3>When you contact us or request a consultation or briefing</h3>
@@ -67,7 +66,7 @@ require __DIR__ . '/includes/header.php';
       <p>We do not sell personal information, and we do not use it for advertising or profiling.</p>
 
       <h2 id="basis">Legal bases</h2>
-      <p>Where the NDPA or a similar law applies, we rely on: <strong>your consent</strong>, which you give when you tick the notice box on a form and can withdraw at any time; <strong>taking steps you request before an engagement</strong>, such as a consultation; <strong>our legal obligations</strong>, including trust administration, tax and anti-money-laundering rules; and <strong>our legitimate interests</strong> in administering the Trust for its beneficiaries and keeping this site secure, balanced against your rights.</p>
+      <p>Where applicable privacy law permits, we use personal information as needed to respond to requests, administer the Trust, meet legal obligations, and keep this site secure. We rely on consent when a form asks for it, and you may withdraw consent where the law allows.</p>
 
       <h2 id="cookies">Cookies</h2>
       <p>We use one strictly necessary cookie, <code>qft_session</code>. It keeps forms secure against forged submissions and keeps you signed in to the Family Portal or administration area. It is deleted when you close your browser or sign out, and it signs you out after 30 minutes of inactivity. We do not use analytics, advertising or tracking cookies, so we do not show a cookie banner.</p>
@@ -84,9 +83,6 @@ require __DIR__ . '/includes/header.php';
       <h2 id="share">Who we share it with</h2>
       <p>Only people who need it to help you: the trustees; the Trust's legal counsel and professional advisers (accountants, auditors, custodians) under a duty of confidentiality; our website hosting and email providers, who process data only on our instructions; and courts, regulators or law-enforcement bodies where the law requires it. Within the Family Portal, a member's requests are visible only to that member and the trustees. Other members cannot see them.</p>
 
-      <h2 id="transfers">U.S.–Nigeria transfers</h2>
-      <p>Because the Trust operates in both countries, information you give us may be stored on servers in the United States and accessed by trustees and advisers in Nigeria, or the other way round. When personal data of people in Nigeria is transferred abroad, we do so in line with the NDPA, for example where it is necessary to provide the service you asked for, with your consent, or with appropriate contractual safeguards.</p>
-
       <h2 id="retention">How long we keep it</h2>
       <ul>
         <li><strong>Inquiries</strong> that do not lead to an engagement: up to 2 years, then deleted.</li>
@@ -96,10 +92,10 @@ require __DIR__ . '/includes/header.php';
       </ul>
 
       <h2 id="security">Security</h2>
-      <p>Passwords are stored only as secure hashes. Sign-in is limited after repeated failed attempts, and sessions end after inactivity. Portal documents are kept outside the public website and are only released after a permission check. Access to the administration area is limited to named trustees and staff. No system is perfectly secure. If we discover a breach that is likely to put your rights at risk, we will notify you and the relevant authority, including the Nigeria Data Protection Commission where required, as the law requires.</p>
+      <p>Passwords are stored only as secure hashes. Sign-in is limited after repeated failed attempts, and sessions end after inactivity. Portal documents are kept outside the public website and are only released after a permission check. Access to the administration area is limited to named trustees and staff. No system is perfectly secure. If we discover a breach that is likely to put your rights at risk, we will provide any notices required by applicable law.</p>
 
       <h2 id="rights">Your rights</h2>
-      <p>Depending on where you live, you may have the right to: be told what we hold about you and get a copy; have it corrected; have it deleted, or its use restricted, where we no longer need it; object to our use of it; withdraw consent; receive it in a portable format; and complain to a regulator. In Nigeria that regulator is the <strong>Nigeria Data Protection Commission</strong>. In the United States, residents of some states, such as California, have similar rights under state law.</p>
+      <p>Depending on the law that applies to you, you may have the right to access or correct personal information, request deletion or restriction, object to certain uses, withdraw consent, receive a portable copy, and complain to a regulator. State privacy laws may provide additional rights.</p>
       <p>To use any of these rights, contact us using the details below. We will reply within 30 days, and we may need to confirm your identity first. There is no charge.</p>
 
       <h2 id="children">Children and minors</h2>
@@ -109,7 +105,7 @@ require __DIR__ . '/includes/header.php';
       <p>We may update this policy when our practices or the law change. The date at the top shows when it was last revised. Where a change is significant, we will tell Family Portal members by email or with a notice in the portal.</p>
 
       <h2 id="contact">Contact us</h2>
-      <p>For privacy questions or requests, email <a href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a> with "Privacy" in the subject line, or call <?= e(CONTACT_PHONE) ?>. You can also write to the trustees at our <?= e(OFFICE_US) ?> or <?= e(OFFICE_NG) ?>.</p>
+      <p>For privacy questions or requests, email <a href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a> with "Privacy" in the subject line, or call <?= e(CONTACT_PHONE) ?>. You can also write to the trustees at our <?= e(OFFICE_US) ?>.</p>
     </div>
   </div>
 </section>

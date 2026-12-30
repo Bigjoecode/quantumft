@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $old[$k] = trim((string) ($_POST[$k] ?? ''));
     }
     if (!isset(REQUEST_PURPOSES[$old['purpose']])) $errors[] = 'Choose what the request is for.';
-    if (!in_array($old['currency'], ['USD', 'NGN'], true)) $old['currency'] = 'USD';
+    if ($old['currency'] !== 'USD') $old['currency'] = 'USD';
     $amount = null;
     if ($old['amount'] !== '') {
         $clean = str_replace([',', ' '], '', $old['amount']);
@@ -88,7 +88,7 @@ portal_head('Distribution requests', 'requests', $m);
       </div>
       <div class="form-row">
         <div class="field"><label for="amount">Amount <span>(optional)</span></label><input id="amount" name="amount" inputmode="decimal" placeholder="e.g. 4,500" value="<?= e($old['amount']) ?>"></div>
-        <div class="field"><label for="currency">Currency</label><select id="currency" name="currency"><option<?= $old['currency'] === 'USD' ? ' selected' : '' ?>>USD</option><option<?= $old['currency'] === 'NGN' ? ' selected' : '' ?>>NGN</option></select></div>
+        <div class="field"><label for="currency">Currency</label><select id="currency" name="currency"><option selected>USD</option></select></div>
       </div>
       <div class="field"><label for="needed_by">Needed by <span>(optional)</span></label><input id="needed_by" name="needed_by" type="date" value="<?= e($old['needed_by']) ?>"></div>
       <div class="field"><label for="details">Details</label><textarea id="details" name="details" required maxlength="5000" placeholder="What the money is for, who it would be paid to (for example a school or hospital), and any documents you can share."><?= e($old['details']) ?></textarea></div>

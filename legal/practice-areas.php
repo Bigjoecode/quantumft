@@ -4,7 +4,7 @@ require __DIR__ . '/../includes/legal-parts.php';
 $site = 'legal';
 $active = 'practice';
 $pageTitle = 'Practice Areas';
-$pageDesc = 'QFT Legal practice areas: family trust formation, estate planning, LLC structuring, cross-border U.S.–Nigeria planning, trust administration and digital asset law.';
+$pageDesc = 'QFT Legal practice areas: family trust formation, estate planning, LLC structuring, multi-state planning, trust administration and digital asset law.';
 require __DIR__ . '/../includes/header.php';
 ?>
 

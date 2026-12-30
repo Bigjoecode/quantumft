@@ -83,7 +83,7 @@ require __DIR__ . '/includes/header.php';
       <div class="card reveal"><div class="icon-box"><?= icon('heart') ?></div><h3>Beneficiaries with special needs</h3><p>A carefully drafted supplemental-needs provision can provide for a disabled family member without disqualifying them from public benefits.</p></div>
       <div class="card reveal"><div class="icon-box"><?= icon('shield') ?></div><h3>Spendthrift protection</h3><p>A spendthrift clause prevents beneficiaries from assigning their interest, and helps shield it from their creditors, divorce claims or poor decisions.</p></div>
       <div class="card reveal"><div class="icon-box"><?= icon('users') ?></div><h3>Blended families</h3><p>Provide for a current spouse during their lifetime, while guaranteeing that children from an earlier relationship ultimately receive their share.</p></div>
-      <div class="card reveal"><div class="icon-box"><?= icon('globe') ?></div><h3>Beneficiaries in another country</h3><p>A beneficiary living in the U.S., Nigeria or elsewhere may face different tax and reporting rules. For example, U.S. persons receiving from a foreign trust may need to file IRS Form 3520. Distributions are planned with each beneficiary's residence in mind.</p></div>
+      <div class="card reveal"><div class="icon-box"><?= icon('globe') ?></div><h3>Beneficiaries across states</h3><p>A beneficiary living in another state may face different tax and reporting rules. Distributions are planned with each beneficiary's residence and circumstances in mind.</p></div>
       <div class="card reveal"><div class="icon-box"><?= icon('key') ?></div><h3>Digital asset inheritance</h3><p>Crypto cannot be inherited if the keys are lost. Our <a class="accent" href="<?= e(base_url('digital-assets/custody.php')) ?>">custody protocol</a> means beneficiaries can receive digital assets without any single person holding the keys.</p></div>
     </div>
   </div>
@@ -140,7 +140,7 @@ require __DIR__ . '/includes/header.php';
       <details><summary>Can a beneficiary also be a trustee?</summary><p>Yes, but it should be balanced. Many families appoint a family member alongside an independent or professional co-trustee, so decisions stay objective and protection is not weakened.</p></details>
       <details><summary>Do beneficiaries have a right to see trust information?</summary><p>Beneficiaries generally have rights to information about the trust and its accounts. How much they receive, and from what age, can be shaped by the deed and the governing law.</p></details>
       <details><summary>What if a beneficiary is going through a divorce or has debts?</summary><p>Discretionary distributions and a spendthrift clause help keep the trust's assets from passing to a creditor or an ex-spouse. The trustees can also pay expenses directly instead of distributing cash.</p></details>
-      <details><summary>How are beneficiaries in Nigeria and the U.S. treated differently?</summary><p>Tax and reporting duties follow each beneficiary's residence and citizenship. Our trustees and Legal Counsel coordinate distributions so they are compliant in both countries.</p></details>
+      <details><summary>How are beneficiaries in different states treated?</summary><p>Tax and reporting duties can depend on each beneficiary's residence and circumstances. Our trustees and Legal Counsel coordinate distributions with applicable state and federal rules in mind.</p></details>
     </div>
   </div>
 </section>

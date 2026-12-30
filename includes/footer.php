@@ -12,7 +12,7 @@
         <ul class="footer-contact">
           <li><?= icon('mail', 'ic ic-sm') ?><a href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a></li>
           <li><?= icon('phone', 'ic ic-sm') ?><span><?= e(CONTACT_PHONE) ?></span></li>
-          <li><?= icon('pin', 'ic ic-sm') ?><span><?= e(OFFICE_US) ?> · <?= e(OFFICE_NG) ?></span></li>
+          <li><?= icon('pin', 'ic ic-sm') ?><span><?= e(OFFICE_US) ?></span></li>
         </ul>
       </div>
 

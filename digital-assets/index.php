@@ -11,7 +11,7 @@ $assets = [
     ['btc',  'bitcoin',  'Bitcoin',  'BTC',  'Long-term reserve',
      'The trust\'s core digital holding. It has a fixed supply and the deepest liquidity, and it is held for the long term in cold storage.', 40, 60],
     ['xrp',  'ripple',   'XRP',      'XRP',  'Settlement & payments',
-     'Fast, low-cost settlement between countries, useful for moving value between the trust\'s U.S. and Nigerian sides.', 10, 20],
+     'Fast, low-cost settlement that can support payments and transfers across supported networks.', 10, 20],
     ['xlm',  'stellar',  'Stellar',  'XLM',  'Cross-border rails',
      'A network built for remittances and asset transfer. It is a smaller, satellite position alongside XRP.', 5, 10],
     ['usdt', 'tether',   'Tether',   'USDT', 'Dollar liquidity',
@@ -180,7 +180,7 @@ $assets = [
     </div>
     <div class="grid grid-3">
       <div class="card reveal"><div class="icon-box"><?= icon('chart') ?></div><h3>Volatility</h3><p>Digital asset prices can rise or fall sharply in short periods, including total loss of value.</p></div>
-      <div class="card reveal"><div class="icon-box"><?= icon('scale') ?></div><h3>Regulation</h3><p>Rules in the U.S., Nigeria and elsewhere are changing and may affect access, custody or tax treatment.</p></div>
+      <div class="card reveal"><div class="icon-box"><?= icon('scale') ?></div><h3>Regulation</h3><p>U.S. federal and state rules can affect access, custody or tax treatment and may change over time.</p></div>
       <div class="card reveal"><div class="icon-box"><?= icon('coins') ?></div><h3>Stablecoin &amp; counterparty</h3><p>Stablecoins depend on their issuer's reserves. Custodians and exchanges carry operational risk.</p></div>
     </div>
     <div class="callout callout-warn reveal" style="margin-top:1.5rem">

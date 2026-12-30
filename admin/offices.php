@@ -5,7 +5,7 @@ $pdo = db();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_post_csrf();
-    $st = $pdo->prepare('UPDATE offices SET name=?, address=?, phone=?, email=?, hours=?, serves=? WHERE id=?');
+    $st = $pdo->prepare("UPDATE offices SET name=?, address=?, phone=?, email=?, hours=?, serves=? WHERE id=? AND office_key='us'");
     $bad = false;
     foreach ((array) ($_POST['office'] ?? []) as $id => $o) {
         $o = array_map(static fn($v) => trim((string) $v), (array) $o);
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect('offices.php');
 }
 
-$rows = $pdo->query('SELECT * FROM offices ORDER BY sort_order, id')->fetchAll();
+$rows = $pdo->query("SELECT * FROM offices WHERE office_key='us' ORDER BY sort_order, id")->fetchAll();
 admin_head('Offices', 'offices', $u);
 ?>
 <p class="muted">Shown on <strong>Legal → Offices</strong> and on the Legal home page. A map appears automatically once a street address is entered. Leave phone or email blank to use the main contact details from Settings.</p>

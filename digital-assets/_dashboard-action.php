@@ -84,7 +84,7 @@ require __DIR__ . '/_dashboard-head.php';
             <?php if ($dashboardAction === 'deposit-now' || $dashboardAction === 'withdraw-now'): ?>
               <label>Method<select name="wallet" required><?php foreach ($screen['methods'] as $method => $currency): ?><option value="<?= e($currency) ?>"><?= e($method) ?></option><?php endforeach; ?></select></label>
             <?php elseif ($dashboardAction === 'transfer-now'): ?>
-              <label>Wallet<select name="wallet"><option>USD</option><option>EUR</option><option>GBP</option><option>NGN</option></select></label>
+              <label>Wallet<select name="wallet"><option>USD</option><option>EUR</option><option>GBP</option></select></label>
               <label>Recipient name<input name="recipient" maxlength="100" placeholder="Sample recipient"></label>
               <label>Account number<input name="account_number" maxlength="60" placeholder="Demo account number"></label>
               <label>Bank<input name="bank" maxlength="100" placeholder="Sample bank"></label>

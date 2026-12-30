@@ -4,7 +4,7 @@ require __DIR__ . '/includes/diagrams.php';
 $site = 'trust';
 $active = 'structure';
 $pageTitle = 'Trust Structure';
-$pageDesc = 'How the Quantum Family Trust holds real estate, investments, business interests and digital assets in the United States and Nigeria.';
+$pageDesc = 'How the Quantum Family Trust holds real estate, investments, business interests and digital assets in the United States.';
 require __DIR__ . '/includes/header.php';
 ?>
 
@@ -13,26 +13,18 @@ require __DIR__ . '/includes/header.php';
     <div class="crumbs"><a href="<?= e(base_url('index.php')) ?>">Home</a> / Trust Structure</div>
     <span class="eyebrow">Proposed Wealth Structure</span>
     <h1>How the family trust is structured</h1>
-    <p class="lead">One family trust sits at the top. Each class of asset sits beneath it, in the entity best suited to its country and its risk. Every benefit flows to the family beneficiaries.</p>
+    <p class="lead">One family trust sits at the top. Each class of asset sits beneath it, in the entity best suited to its purpose and risk. Every benefit flows to the family beneficiaries.</p>
   </div>
 </section>
 
-<!-- Side by side jurisdictions -->
+<!-- U.S. trust structure -->
 <section class="section section-alt">
   <div class="container">
-    <div class="grid grid-2">
-      <div class="reveal">
-        <span class="eyebrow">United States</span>
-        <h2 style="font-size:2rem">U.S. Family Trust</h2>
-        <p class="muted">A U.S. trust under a chosen state's law. It holds membership interests in real estate LLCs, investment accounts, business holdings and digital assets.</p>
-        <?= diagram_structure('us') ?>
-      </div>
-      <div class="reveal">
-        <span class="eyebrow">Nigeria</span>
-        <h2 style="font-size:2rem">Nigerian Private Family Trust</h2>
-        <p class="muted">A Nigerian trust deed and governance framework. It holds a property holding company, a portfolio, business interests and a digital asset structure.</p>
-        <?= diagram_structure('ng') ?>
-      </div>
+    <div class="narrow reveal">
+      <span class="eyebrow">United States</span>
+      <h2 style="font-size:2rem">U.S. Family Trust</h2>
+      <p class="muted">A U.S. trust under a chosen state's law. It holds membership interests in real estate LLCs, investment accounts, business holdings and digital assets.</p>
+      <?= diagram_structure('us') ?>
     </div>
   </div>
 </section>
@@ -51,7 +43,7 @@ require __DIR__ . '/includes/header.php';
         <li><span><strong>Professional management</strong> through the appointed manager and the operating agreement</span></li>
         <li><span><strong>Clean books</strong> for each property, for accounting and lending</span></li>
       </ul>
-      <p><strong>In Nigeria</strong>, the equivalent is a property holding company incorporated with the Corporate Affairs Commission. Its shares are held by the trustees. Transfers of interests in land generally need the State Governor's consent under the Land Use Act, which our <a class="accent" href="<?= e(base_url('legal/practice-areas.php')) ?>">legal team</a> manages.</p>
+      <p>The right entity and title-transfer process depend on the property's location, existing financing and applicable state law. Our <a class="accent" href="<?= e(base_url('legal/practice-areas.php')) ?>">legal team</a> can help coordinate those steps.</p>
     </div>
     <div class="reveal"><?= diagram_holding() ?></div>
   </div>
@@ -66,12 +58,12 @@ require __DIR__ . '/includes/header.php';
     </div>
     <div class="table-wrap reveal">
       <table>
-        <thead><tr><th>Asset class</th><th>United States</th><th>Nigeria</th><th>Key controls</th></tr></thead>
+        <thead><tr><th>Asset class</th><th>Possible structure</th><th>Key controls</th></tr></thead>
         <tbody>
-          <tr><td><strong>Real estate</strong></td><td>Holding LLC with subsidiary property LLCs</td><td>Property holding company (CAC-registered)</td><td>Appointed manager, operating agreement, insurance, title records</td></tr>
-          <tr><td><strong>Digital assets</strong></td><td>Trust-owned custody accounts for XRP, XLM, BTC, USDT</td><td>Digital asset structure with wallets and custody</td><td>Multi-signature approval, cold storage, investment policy limits</td></tr>
-          <tr><td><strong>Investments</strong></td><td>Brokerage accounts for shares, bonds and portfolios</td><td>Share and financial investment portfolio</td><td>Written investment policy, diversification, annual review</td></tr>
-          <tr><td><strong>Business interests</strong></td><td>Shares and membership interests in family companies</td><td>Eligible company shares and ventures</td><td>Shareholder agreements, board seats, dividend policy</td></tr>
+          <tr><td><strong>Real estate</strong></td><td>Holding LLC with subsidiary property LLCs</td><td>Appointed manager, operating agreement, insurance, title records</td></tr>
+          <tr><td><strong>Digital assets</strong></td><td>Trust-owned custody accounts for XRP, XLM, BTC, USDT</td><td>Multi-signature approval, cold storage, investment policy limits</td></tr>
+          <tr><td><strong>Investments</strong></td><td>Brokerage accounts for shares, bonds and portfolios</td><td>Written investment policy, diversification, annual review</td></tr>
+          <tr><td><strong>Business interests</strong></td><td>Shares and membership interests in family companies</td><td>Shareholder agreements, board seats, dividend policy</td></tr>
         </tbody>
       </table>
     </div>

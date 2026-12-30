@@ -3,7 +3,7 @@ require __DIR__ . '/includes/config.php';
 $site = 'trust';
 $active = 'about';
 $pageTitle = 'About the Trust';
-$pageDesc = 'About Quantum Family Trust: our purpose, our values and how we protect family wealth across generations in the United States and Nigeria.';
+$pageDesc = 'About Quantum Family Trust: our purpose, our values and how we protect family wealth across generations in the United States.';
 require __DIR__ . '/includes/header.php';
 ?>
 
@@ -23,7 +23,7 @@ require __DIR__ . '/includes/header.php';
       <h2>Why this trust exists</h2>
       <p>Families build wealth over a lifetime and can lose it within a generation. It happens through probate delays, disputes between heirs, creditor claims, poor planning or simply not knowing what was owned and where. <strong>A private family trust changes that.</strong></p>
       <p>Assets placed in the trust are held by trustees under a written deed. They are not owned outright by any one family member, so they do not stall at death, they are kept apart from personal liabilities, and they are managed by rules the family agreed on in advance.</p>
-      <p>Because the family's life and assets span <strong>the United States and Nigeria</strong>, the trust is designed to work in both. U.S. real estate is held through LLCs, Nigerian property through a holding company, and investments, business interests and digital assets are each held in their own suitable structure.</p>
+      <p>The trust is designed for families and assets in the United States. Real estate can be held through LLCs, while investments, business interests and digital assets are each held in a suitable structure.</p>
     </div>
     <div class="reveal">
       <div class="card" style="padding:2.2rem">
@@ -66,7 +66,7 @@ require __DIR__ . '/includes/header.php';
     </div>
     <div class="grid reveal">
       <a class="card card-link portal p-trust" href="<?= e(base_url('structure.php')) ?>"><div class="portal-tag">Family Trust</div><h3>Trustee &amp; governance</h3><p>Holds title, administers distributions, keeps records and runs family governance.</p></a>
-      <a class="card card-link portal p-legal" href="<?= e(base_url('legal/index.php')) ?>"><div class="portal-tag">Legal Counsel</div><h3>Structure &amp; protection</h3><p>Drafts the deed and entities, transfers title and advises on U.S. and Nigerian law.</p></a>
+      <a class="card card-link portal p-legal" href="<?= e(base_url('legal/index.php')) ?>"><div class="portal-tag">Legal Counsel</div><h3>Structure &amp; protection</h3><p>Drafts the deed and entities, transfers title and advises on U.S. trust and estate matters.</p></a>
       <a class="card card-link portal p-crypto" href="<?= e(base_url('digital-assets/index.php')) ?>"><div class="portal-tag">Digital Asset Office</div><h3>Custody &amp; investment</h3><p>Secures and manages BTC, XRP, XLM and USDT under the trust's investment policy.</p></a>
     </div>
   </div>
@@ -80,8 +80,8 @@ require __DIR__ . '/includes/header.php';
     </div>
     <div class="grid grid-4">
       <div class="card reveal"><h3>Business-owning families</h3><p>Founders who want the company to outlive them without fragmenting ownership.</p></div>
-      <div class="card reveal"><h3>Property families</h3><p>Families with residential, commercial or land holdings in one or both countries.</p></div>
-      <div class="card reveal"><h3>Diaspora families</h3><p>Nigerian families in the U.S., and U.S. families with Nigerian roots and assets.</p></div>
+      <div class="card reveal"><h3>Property families</h3><p>Families with residential, commercial or land holdings across the United States.</p></div>
+      <div class="card reveal"><h3>Multi-generational families</h3><p>Families planning for continuity, stewardship and future generations.</p></div>
       <div class="card reveal"><h3>Digital-asset holders</h3><p>Families whose wealth includes crypto that must be secured and inherited safely.</p></div>
     </div>
   </div>

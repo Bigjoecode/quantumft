@@ -46,7 +46,6 @@ $__settings = load_settings();
 define('CONTACT_EMAIL', $__settings['contact_email'] ?? 'office@quantumfamilytrust.com');
 define('CONTACT_PHONE', $__settings['contact_phone'] ?? '+1 (000) 000-0000');
 define('OFFICE_US',     $__settings['office_us']     ?? 'United States Office');
-define('OFFICE_NG',     $__settings['office_ng']     ?? 'Lagos, Nigeria Office');
 unset($__settings);
 
 /** Web path to the site root, e.g. "/quantumft/" — works in any sub-folder. */

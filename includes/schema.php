@@ -174,7 +174,7 @@ function install_schema(PDO $pdo): void
             member_id INT UNSIGNED NOT NULL,
             purpose ENUM('education','health','housing','maintenance','business','other') NOT NULL,
             amount DECIMAL(14,2) NULL,
-            currency ENUM('USD','NGN') NOT NULL DEFAULT 'USD',
+            currency ENUM('USD') NOT NULL DEFAULT 'USD',
             needed_by DATE NULL,
             details TEXT NOT NULL,
             status ENUM('submitted','under_review','more_info','approved','declined') NOT NULL DEFAULT 'submitted',
@@ -237,7 +237,6 @@ function seed_content(PDO $pdo, array $practice, array $offices, array $news): v
         'contact_email' => CONTACT_EMAIL,
         'contact_phone' => CONTACT_PHONE,
         'office_us'     => OFFICE_US,
-        'office_ng'     => OFFICE_NG,
         'require_2fa'   => '1',
     ] as $k => $v) {
         $st->execute([$k, $v]);

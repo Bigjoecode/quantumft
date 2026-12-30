@@ -11,15 +11,15 @@ require __DIR__ . '/includes/header.php';
 <section class="hero">
   <div class="container hero-grid">
     <div class="reveal">
-      <span class="eyebrow">Private Family Trust · U.S. &amp; Nigeria</span>
+      <span class="eyebrow">Private Family Trust · United States</span>
       <h1>Wealth built once.<span class="br"><em>Protected for generations.</em></span></h1>
-      <p class="lead">Quantum Family Trust is a private family trust. It holds and governs the family's real estate, investments, business interests and digital assets in the United States and Nigeria, so that today's wealth supports the children, grandchildren and generations that follow.</p>
+      <p class="lead">Quantum Family Trust is a private family trust. It holds and governs the family's real estate, investments, business interests and digital assets in the United States, so that today's wealth supports the children, grandchildren and generations that follow.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="<?= e(base_url('structure.php')) ?>">See the Trust Structure <?= icon('arrow') ?></a>
         <a class="btn btn-ghost" href="<?= e(base_url('beneficiaries.php')) ?>">Considering Beneficiaries</a>
       </div>
       <div class="hero-meta">
-        <div><strong>2</strong><span>Jurisdictions · U.S. &amp; Nigeria</span></div>
+        <div><strong>1</strong><span>United States jurisdiction</span></div>
         <div><strong>4</strong><span>Asset classes held in trust</span></div>
         <div><strong>3</strong><span>Integrated offices</span></div>
       </div>
@@ -37,7 +37,7 @@ require __DIR__ . '/includes/header.php';
   <div class="marquee-track">
     <?php for ($i = 0; $i < 2; $i++): foreach ([
         ['shield', 'Asset protection'], ['tree', 'Generational continuity'], ['eye', 'Private, no public probate'],
-        ['scale', 'Written governance'], ['globe', 'U.S. & Nigeria'], ['home', 'Real estate LLCs'],
+        ['scale', 'Written governance'], ['globe', 'U.S. state-law planning'], ['home', 'Real estate LLCs'],
         ['wallet', 'Digital asset custody'], ['users', 'Every beneficiary considered'],
     ] as [$ic, $label]): ?>
       <span class="marquee-item"<?= $i ? ' aria-hidden="true"' : '' ?>><?= icon($ic) ?><?= e($label) ?></span>
@@ -105,7 +105,7 @@ require __DIR__ . '/includes/header.php';
         <div class="icon-box"><?= icon('scale') ?></div>
         <div class="portal-tag">Legal Counsel</div>
         <h3>Trust &amp; Estate Law</h3>
-        <p>Drafting the trust, forming the LLCs, transferring title, cross-border U.S.–Nigeria planning, and ongoing fiduciary counsel.</p>
+        <p>Drafting the trust, forming the LLCs, transferring title, state-law planning, and ongoing fiduciary counsel.</p>
         <span class="more">Visit Legal Counsel <?= icon('arrow') ?></span>
       </a>
       <a class="card card-link portal p-crypto reveal" href="<?= e(base_url('digital-assets/index.php')) ?>">
@@ -137,21 +137,14 @@ require __DIR__ . '/includes/header.php';
         <h2>One trust at the top.<span class="br"><em>Every asset beneath it.</em></span></h2>
         <p class="muted" style="font-size:1.06rem">The family trust is the owner of record. Property, investments, businesses and digital assets each sit in a structure suited to them, and every benefit flows down to the family beneficiaries.</p>
         <ul class="ticks" style="margin:1.5rem 0 2rem">
-          <li><span><strong>Real estate</strong> is held through LLCs (U.S.) or a property holding company (Nigeria), which keeps liability contained.</span></li>
+          <li><span><strong>Real estate</strong> is held through LLCs, which can keep each property's liability contained.</span></li>
           <li><span><strong>Digital assets</strong> are held in trust-controlled custody with multi-approval controls.</span></li>
           <li><span><strong>Investments and business interests</strong> are registered in the trustees' names, for the trust.</span></li>
         </ul>
         <a class="btn btn-ghost" href="<?= e(base_url('structure.php')) ?>">Explore the full structure <?= icon('arrow') ?></a>
       </div>
 
-      <div class="reveal" data-tabs>
-        <div class="tabs" role="tablist">
-          <button class="tab is-active" role="tab" aria-selected="true" data-tab="dg-us">United States</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="dg-ng">Nigeria</button>
-        </div>
-        <div class="tab-panel is-active" id="dg-us"><?= diagram_structure('us') ?></div>
-        <div class="tab-panel" id="dg-ng"><?= diagram_structure('ng') ?></div>
-      </div>
+      <div class="reveal"><?= diagram_structure('us') ?></div>
     </div>
   </div>
 </section>
@@ -215,7 +208,7 @@ require __DIR__ . '/includes/header.php';
     <div class="cta-band reveal">
       <div>
         <h2>Begin your family's<span class="br"><em>trust conversation.</em></span></h2>
-        <p>Speak in confidence with a trustee about protecting your family's assets in the United States and Nigeria.</p>
+        <p>Speak in confidence with a trustee about protecting your family's assets in the United States.</p>
       </div>
       <a class="btn btn-primary" href="<?= e(base_url('contact.php')) ?>">Speak With a Trustee <?= icon('arrow') ?></a>
     </div>

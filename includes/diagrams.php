@@ -3,27 +3,16 @@
 
 function diagram_structure(string $j): string
 {
-    $d = $j === 'ng'
-        ? [
-            'title' => 'Nigerian Private Family Trust',
-            'sub'   => 'Central trust deed and governance framework',
-            'cells' => [
-                ['building',  'Property Holding Company', 'Holds eligible land and buildings'],
-                ['wallet',    'Digital Asset Structure',  'Wallets, crypto custody and investment controls'],
-                ['chart',     'Investment Portfolio',     'Shares and other financial investments'],
-                ['briefcase', 'Business Interests',       'Eligible company shares and ventures'],
-            ],
-        ]
-        : [
-            'title' => 'U.S. Family Trust',
-            'sub'   => 'Central estate and wealth planning structure',
-            'cells' => [
-                ['home',      'Real Estate LLCs', 'Property ownership and management'],
-                ['wallet',    'Digital Assets',   'XRP, XLM, BTC and USDT'],
-                ['chart',     'Investments',      'Shares, bonds and portfolios'],
-                ['briefcase', 'Business Holdings','Business interests and companies'],
-            ],
-        ];
+    $d = [
+        'title' => 'U.S. Family Trust',
+        'sub'   => 'Central estate and wealth planning structure',
+        'cells' => [
+            ['home',      'Real Estate LLCs', 'Property ownership and management'],
+            ['wallet',    'Digital Assets',   'XRP, XLM, BTC and USDT'],
+            ['chart',     'Investments',      'Shares, bonds and portfolios'],
+            ['briefcase', 'Business Holdings','Business interests and companies'],
+        ],
+    ];
 
     ob_start(); ?>
     <div class="diagram">

@@ -4,7 +4,7 @@ require __DIR__ . '/../includes/legal-parts.php';
 $site = 'legal';
 $active = 'offices';
 $pageTitle = 'Offices & Locations';
-$pageDesc = 'QFT Legal offices in the United States and Lagos, Nigeria. In-person and secure video consultations.';
+$pageDesc = 'QFT Legal office in the United States. In-person and secure video consultations.';
 require __DIR__ . '/../includes/header.php';
 ?>
 
@@ -12,14 +12,14 @@ require __DIR__ . '/../includes/header.php';
   <div class="container">
     <div class="crumbs"><a href="<?= e(base_url('legal/index.php')) ?>">Home</a> / Offices</div>
     <span class="eyebrow">Locations</span>
-    <h1>Offices in the United States <em style="font-style:italic">&amp; Nigeria</em></h1>
-    <p class="lead">Meet our attorneys in person, or by secure video call from anywhere in the world.</p>
+    <h1>Our United States office</h1>
+    <p class="lead">Meet our attorneys in person by appointment, or by secure video call.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="grid grid-2">
+    <div class="grid grid-1">
       <?php foreach ($OFFICES as $o) { echo office_card($o); } ?>
     </div>
   </div>
@@ -28,9 +28,9 @@ require __DIR__ . '/../includes/header.php';
 <section class="section section-alt">
   <div class="container">
     <div class="grid grid-3">
-      <div class="card reveal"><div class="icon-box"><?= icon('users') ?></div><h3>In-person meetings</h3><p>Meetings at either office by appointment, including signings and notarisation.</p></div>
+      <div class="card reveal"><div class="icon-box"><?= icon('users') ?></div><h3>In-person meetings</h3><p>Meetings at our U.S. office by appointment, including signings and notarisation.</p></div>
       <div class="card reveal"><div class="icon-box"><?= icon('globe') ?></div><h3>Video consultations</h3><p>Secure video calls for family members wherever they live.</p></div>
-      <div class="card reveal"><div class="icon-box"><?= icon('clock') ?></div><h3>Across time zones</h3><p>Early and evening appointments to bridge U.S. and West Africa time.</p></div>
+      <div class="card reveal"><div class="icon-box"><?= icon('clock') ?></div><h3>Flexible appointments</h3><p>Morning and evening appointments are available by arrangement.</p></div>
     </div>
   </div>
 </section>

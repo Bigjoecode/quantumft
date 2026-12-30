@@ -4,7 +4,7 @@ require __DIR__ . '/../includes/legal-parts.php';
 $site = 'legal';
 $active = 'news';
 $pageTitle = 'Legal News & Insights';
-$pageDesc = 'Articles from QFT Legal on family trusts, cross-border U.S.–Nigeria planning, trustees and digital assets.';
+$pageDesc = 'Articles from QFT Legal on family trusts, estate planning, trustees and digital assets.';
 
 $cats = array_values(array_unique(array_column($NEWS, 'cat')));
 $cat  = (string) ($_GET['cat'] ?? '');
@@ -21,7 +21,7 @@ require __DIR__ . '/../includes/header.php';
     <div class="crumbs"><a href="<?= e(base_url('legal/index.php')) ?>">Home</a> / Legal News</div>
     <span class="eyebrow">From Our Desk</span>
     <h1>Legal news &amp; insights</h1>
-    <p class="lead">Practical guidance on family trusts, cross-border planning and digital assets from our attorneys.</p>
+    <p class="lead">Practical guidance on family trusts, estate planning and digital assets from our attorneys.</p>
   </div>
 </section>
 

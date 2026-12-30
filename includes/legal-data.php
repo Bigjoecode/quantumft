@@ -28,8 +28,7 @@ $ATTORNEYS = [];
 /** Roles shown as "profile pending" cards while $ATTORNEYS is empty. */
 $ATTORNEY_ROLES = [
     ['U.S. Trust & Estate Attorney', 'Trust drafting, state-law selection, LLCs, estate and gift tax planning.'],
-    ['Nigeria Legal Practitioner',   'Trust deeds, CAMA company formation, Land Use Act consents and succession.'],
-    ['Tax & Reporting Counsel',      'Foreign trust filings, FATCA/CRS and beneficiary tax in both countries.'],
+    ['Tax & Reporting Counsel',      'Estate, gift and beneficiary tax planning and reporting.'],
     ['Digital Asset Counsel',        'Custody agreements, key-succession clauses and regulatory compliance.'],
 ];
 
@@ -42,16 +41,16 @@ $PRACTICE_AREAS = [
         ['Pour-over wills and guardianship nominations', 'Durable and financial powers of attorney', 'Healthcare directives and living wills', 'Business succession and buy-sell agreements', 'Life-insurance planning with trust ownership', 'Probate avoidance and estate settlement']],
     'entities' => ['building', 'Entity & LLC Structuring',
         'We form and document the entities the trust owns, keeping liabilities separate and management clear.',
-        ['Real Estate Holding LLC and subsidiary property LLCs', 'Operating agreements and appointed-manager terms', 'Nigerian property holding companies under CAMA 2020', 'Family business holding companies and shareholder agreements', 'Deeds, assignments and membership-interest transfers', 'Annual compliance and registered-agent coordination']],
-    'crossborder' => ['globe', 'Cross-Border U.S.–Nigeria Planning',
-        'Families with lives in two countries face two legal systems. We coordinate them so the trust works in both.',
-        ['Structuring for U.S. citizens, residents and non-residents', 'Nigerian land: Land Use Act and Governor\'s consent', 'Foreign trust reporting (e.g. IRS Forms 3520 / 3520-A)', 'FATCA, CRS and bank-account reporting coordination', 'Recognition of documents across jurisdictions', 'Diaspora family succession and repatriation planning']],
+        ['Real Estate Holding LLC and subsidiary property LLCs', 'Operating agreements and appointed-manager terms', 'Family business holding companies and shareholder agreements', 'Deeds, assignments and membership-interest transfers', 'State filing and annual compliance coordination', 'Registered-agent and governance support']],
+    'multistate' => ['globe', 'Multi-State Trust Planning',
+        'Families with property or beneficiaries in more than one state need a plan that accounts for each state’s rules.',
+        ['Choice of governing law and trustee location', 'State-specific trust and estate requirements', 'Real estate and entity coordination across states', 'Federal estate and gift tax reporting', 'Beneficiary residence and distribution planning', 'Coordinated records and administration']],
     'admin' => ['users', 'Trust Administration & Fiduciary Counsel',
         'We guide trustees through their duties, and help families resolve disagreements before they become litigation.',
         ['Trustee duties, investment standards and record keeping', 'Distribution decisions and beneficiary requests', 'Trust accounting and beneficiary reporting', 'Trustee resignation, removal and successor appointment', 'Trust modification and decanting where permitted', 'Family mediation and dispute resolution']],
     'digital' => ['key', 'Digital Asset Law',
         'Crypto held in trust needs legal clarity on authority, custody and inheritance. We draft those provisions with the Digital Asset Office.',
-        ['Trust-deed powers for digital assets (BTC, XRP, XLM, USDT)', 'Qualified-custodian and multi-signature agreements', 'Key-succession and incapacity protocols', 'Regulatory compliance, including SEC Nigeria digital-asset rules', 'Tax reporting for digital-asset transactions', 'Policies on staking, lending and stablecoin exposure']],
+        ['Trust-deed powers for digital assets (BTC, XRP, XLM, USDT)', 'Qualified-custodian and multi-signature agreements', 'Key-succession and incapacity protocols', 'Applicable digital-asset regulatory compliance', 'Tax reporting for digital-asset transactions', 'Policies on staking, lending and stablecoin exposure']],
 ];
 
 /**
@@ -66,14 +65,6 @@ $OFFICES = [
         'email'   => CONTACT_EMAIL,
         'hours'   => ['Mon–Fri: 9:00am – 5:30pm (ET)', 'Evenings by appointment'],
         'serves'  => 'U.S. trusts, LLCs, estate planning and foreign-trust reporting.',
-    ],
-    'ng' => [
-        'name'    => 'Lagos, Nigeria Office',
-        'address' => '', // e.g. 'Plot 0, Street Name, Victoria Island, Lagos'
-        'phone'   => CONTACT_PHONE,
-        'email'   => CONTACT_EMAIL,
-        'hours'   => ['Mon–Fri: 9:00am – 5:00pm (WAT)', 'Video consultations available'],
-        'serves'  => 'Nigerian trust deeds, property holding companies, Governor\'s consent and succession.',
     ],
 ];
 
@@ -94,15 +85,15 @@ $NEWS = [
         ],
     ],
     [
-        'slug' => 'funding-a-trust-us-and-nigeria',
+        'slug' => 'funding-a-family-trust',
         'date' => '2026-12-02',
-        'cat'  => 'Cross-Border',
-        'title'=> 'Funding the trust: moving property into trust in the U.S. and Nigeria',
-        'excerpt' => 'A trust only protects what it actually owns. Transferring real estate works very differently in the two countries.',
+        'cat'  => 'Trust Planning',
+        'title'=> 'Funding the trust: moving property into a family trust',
+        'excerpt' => 'A trust only protects what it actually owns. Careful transfers put each asset under the right ownership and controls.',
         'body' => [
-            'One of the most common mistakes in estate planning is signing a trust deed and never transferring assets into it. An unfunded trust does little. The steps for funding it depend on where each asset sits.',
+            'One of the most common mistakes in estate planning is signing a trust deed and never transferring assets into it. An unfunded trust does little. Funding steps depend on how each asset is titled and whether an entity should hold it.',
             '<h3>United States</h3>U.S. real estate is commonly moved into an LLC, and the LLC membership interest is then assigned to the trust. This involves recording a new deed to the LLC, updating title insurance and property insurance, and checking any mortgage terms that restrict transfers. Brokerage accounts and business interests are re-registered in the trustees\' names.',
-            '<h3>Nigeria</h3>Under the Land Use Act, the transfer of an interest in land generally requires the consent of the State Governor. Families often hold Nigerian property through a holding company incorporated with the Corporate Affairs Commission. The trustees then hold the shares, and the share transfer and the land transfer each need their own documentation and timelines.',
+            '<h3>Other assets</h3>Brokerage accounts, business interests and insurance policies each have their own transfer or beneficiary-designation process. The trustees should review those records with the family’s advisers before making changes.',
             '<h3>Plan the sequence</h3>Funding should follow a written checklist that sets out each asset, its current owner, the receiving entity, the documents needed and who is responsible. That keeps the structure in the diagram consistent with the legal title on record.',
         ],
     ],
@@ -129,7 +120,7 @@ $NEWS = [
         'body' => [
             'A trustee owes fiduciary duties of loyalty, prudence and impartiality to every beneficiary. Choosing who fills that role is one of the most consequential decisions a settlor makes.',
             '<h3>Family trustees</h3>A family member knows the family\'s values and relationships. Serving can be demanding, though, and it can strain relationships when a sibling or cousin has to decline a distribution request.',
-            '<h3>Professional or corporate trustees</h3>A professional trustee brings experience, continuity and independence. In Nigeria, trustee companies are regulated by the Securities and Exchange Commission.',
+            '<h3>Professional or corporate trustees</h3>A professional trustee can bring experience, continuity and independence. Families should review qualifications, fees, duties and oversight before making an appointment.',
             '<h3>A blended approach</h3>Many families appoint a family trustee alongside an independent co-trustee, with a protector who can remove and replace trustees. This balances personal knowledge with objectivity, and it keeps the trust running when circumstances change.',
         ],
     ],
@@ -176,7 +167,7 @@ if (db_ready() && !defined('QFT_DEFAULTS_ONLY')) {
             }
         }
 
-        $__rows = $__pdo->query('SELECT * FROM offices ORDER BY sort_order, id')->fetchAll();
+        $__rows = $__pdo->query("SELECT * FROM offices WHERE office_key = 'us' ORDER BY sort_order, id")->fetchAll();
         if ($__rows) {
             $OFFICES = [];
             foreach ($__rows as $__r) {

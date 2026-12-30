@@ -4,7 +4,7 @@ require __DIR__ . '/../includes/legal-parts.php';
 $site = 'legal';
 $active = 'home';
 $pageTitle = 'Trust & Estate Attorneys';
-$pageDesc = 'QFT Legal: trust and estate attorneys for families in the United States and Nigeria. Family trust formation, LLC structuring, cross-border planning and fiduciary counsel. Free consultation.';
+$pageDesc = 'QFT Legal: trust and estate attorneys for families in the United States. Family trust formation, LLC structuring, state-law planning and fiduciary counsel. Free consultation.';
 require __DIR__ . '/../includes/header.php';
 ?>
 
@@ -13,8 +13,8 @@ require __DIR__ . '/../includes/header.php';
   <div class="container hero-grid">
     <div class="reveal">
       <span class="eyebrow">Trust &amp; Estate Attorneys</span>
-      <h1>Counsel for families<span class="br"><em>across two nations.</em></span></h1>
-      <p class="lead">QFT Legal is the law practice behind the Quantum Family Trust. We draft, structure and defend private family trusts, and the companies, property and digital assets they hold, for families in the United States and Nigeria.</p>
+      <h1>Counsel for families<span class="br"><em>across generations.</em></span></h1>
+      <p class="lead">QFT Legal is the law practice behind the Quantum Family Trust. We draft, structure and support private family trusts, and the companies, property and digital assets they hold, for families in the United States.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="<?= e(base_url('legal/consultation.php')) ?>">Free Consultation <?= icon('arrow') ?></a>
         <a class="btn btn-ghost" href="<?= e(base_url('legal/attorneys.php')) ?>">Meet Our Attorneys</a>
@@ -35,8 +35,8 @@ require __DIR__ . '/../includes/header.php';
 <div class="marquee" aria-label="Areas of law">
   <div class="marquee-track">
     <?php for ($i = 0; $i < 2; $i++): foreach ([
-        ['scale', 'Trust & Estate Law'], ['globe', 'U.S. – Nigeria Cross-Border'], ['building', 'LLC & Holding Companies'],
-        ['key', 'Digital Asset Law'], ['doc', 'Wills & Powers of Attorney'], ['users', 'Fiduciary Counsel'], ['pin', 'Land Use Act Consents'],
+        ['scale', 'Trust & Estate Law'], ['globe', 'Multi-State Planning'], ['building', 'LLC & Holding Companies'],
+        ['key', 'Digital Asset Law'], ['doc', 'Wills & Powers of Attorney'], ['users', 'Fiduciary Counsel'], ['pin', 'Property Transfers'],
     ] as [$ic, $label]): ?>
       <span class="marquee-item"<?= $i ? ' aria-hidden="true"' : '' ?>><?= icon($ic) ?><?= e($label) ?></span>
     <?php endforeach; endfor; ?>
@@ -49,13 +49,13 @@ require __DIR__ . '/../includes/header.php';
     <div class="prose reveal">
       <span class="eyebrow">A Firm Built on Trust</span>
       <h2>The legal foundation beneath your family trust</h2>
-      <p>A family trust is only as strong as the documents behind it. We bring the care of a boutique practice to matters that are often complex: trusts that hold real estate LLCs in the United States, property companies in Lagos, family businesses and cryptocurrency, all for beneficiaries who may live on different continents.</p>
+      <p>A family trust is only as strong as the documents behind it. We bring the care of a boutique practice to complex matters: trusts that hold real estate LLCs, family businesses and digital assets for beneficiaries across generations.</p>
       <p>We work alongside the <a class="accent" href="<?= e(base_url('index.php')) ?>"><strong>Family Trust</strong></a> trustees and the <a class="accent" href="<?= e(base_url('digital-assets/index.php')) ?>"><strong>Digital Asset Office</strong></a>, so the legal structure matches how the assets are actually held and managed.</p>
       <a class="btn btn-ghost" href="<?= e(base_url('legal/practice-areas.php')) ?>">Our Practice Areas <?= icon('arrow') ?></a>
     </div>
     <div class="grid grid-2 reveal">
       <div class="card"><div class="card-num">01</div><h3>Personal attention</h3><p>Your matter is led by an attorney who knows your family, from first meeting to signing.</p></div>
-      <div class="card"><div class="card-num">02</div><h3>Two jurisdictions</h3><p>U.S. and Nigerian counsel working from one plan, so no gaps are left between the two systems.</p></div>
+      <div class="card"><div class="card-num">02</div><h3>State-law coordination</h3><p>Trust, estate and property planning coordinated across the states that apply.</p></div>
       <div class="card"><div class="card-num">03</div><h3>Clear fees</h3><p>Fixed-fee packages for trust formation, with an agreed scope before work begins.</p></div>
       <div class="card"><div class="card-num">04</div><h3>For generations</h3><p>We stay with the trust as the family grows and the law changes.</p></div>
     </div>
@@ -107,7 +107,7 @@ require __DIR__ . '/../includes/header.php';
       <div style="max-width:640px">
         <span class="eyebrow">Our Attorneys</span>
         <h2>Counsel who stand beside your family</h2>
-        <p>U.S. trust and estate attorneys, Nigerian legal practitioners, and tax and digital-asset specialists.</p>
+        <p>Trust and estate attorneys, tax counsel, and digital-asset specialists.</p>
       </div>
       <a class="btn btn-ghost" href="<?= e(base_url('legal/attorneys.php')) ?>">All Attorneys <?= icon('arrow') ?></a>
     </div>
@@ -136,10 +136,10 @@ require __DIR__ . '/../includes/header.php';
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow">Where to Find Us</span>
-      <h2>Offices in the United States &amp; Nigeria</h2>
+      <h2>Our United States office</h2>
       <p>Meet in person, or by secure video call from anywhere.</p>
     </div>
-    <div class="grid grid-2">
+    <div class="grid grid-1">
       <?php foreach ($OFFICES as $o) { echo office_card($o); } ?>
     </div>
   </div>
@@ -154,9 +154,9 @@ require __DIR__ . '/../includes/header.php';
     </div>
     <div class="faq reveal">
       <details><summary>Is the first consultation really free?</summary><p>Yes. The first consultation is free and confidential. We use it to understand your situation and explain your options. Fees are agreed in writing before any work begins.</p></details>
-      <details><summary>Do I need a trust in both the U.S. and Nigeria?</summary><p>Not always. Some families use one trust that holds entities in both countries. Others need a separate Nigerian trust because of how land and local companies are held. We advise after reviewing your assets.</p></details>
+      <details><summary>Can one trust hold assets in multiple states?</summary><p>A trust may own different kinds of assets in more than one state. The right plan depends on governing law, property title, tax considerations and the family’s goals.</p></details>
       <details><summary>Does a trust replace my will?</summary><p>No. A “pour-over” will moves any assets left outside the trust into it, and it can appoint guardians for minor children.</p></details>
-      <details><summary>How long does it take to set up a family trust?</summary><p>Drafting typically takes a few weeks. Funding the trust, especially transferring property or obtaining Governor's consent in Nigeria, can take longer. We give you a timeline at the start.</p></details>
+      <details><summary>How long does it take to set up a family trust?</summary><p>Drafting typically takes a few weeks. Funding the trust and transferring property can take longer. We give you a timeline at the start.</p></details>
       <details><summary>Can the trust hold cryptocurrency?</summary><p>Yes. The deed should expressly authorise digital assets and set custody standards. We draft this with the Digital Asset Office.</p></details>
     </div>
   </div>

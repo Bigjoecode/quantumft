@@ -3,7 +3,7 @@ require __DIR__ . '/../includes/config.php';
 require __DIR__ . '/../includes/legal-parts.php';
 require __DIR__ . '/../includes/inquiry.php';
 
-$jurisdictions = ['United States', 'Nigeria', 'Both U.S. and Nigeria', 'Other'];
+$jurisdictions = ['United States', 'Multiple U.S. states', 'Other'];
 $contactPrefs  = ['Email', 'Phone call', 'Video call', 'In-person meeting'];
 
 $old = [
@@ -131,7 +131,7 @@ require __DIR__ . '/../includes/header.php';
         <ul class="ticks">
           <li><span><strong>Phone:</strong> <?= e(CONTACT_PHONE) ?></span></li>
           <li><span><strong>Email:</strong> <a class="accent" href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a></span></li>
-          <li><span><strong>Offices:</strong> <a class="accent" href="<?= e(base_url('legal/offices.php')) ?>">U.S. &amp; Lagos</a></span></li>
+          <li><span><strong>Office:</strong> <a class="accent" href="<?= e(base_url('legal/offices.php')) ?>">United States</a></span></li>
         </ul>
       </div>
     </div>
