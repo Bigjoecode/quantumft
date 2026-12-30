@@ -327,3 +327,41 @@
   .asset-filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .asset-plan-preview-grid { grid-template-columns: 1fr; }
 }
+
+/* Live cryptocurrency chart */
+.asset-market-panel { margin-top: 22px; }
+.asset-market-panel .asset-panel-heading { gap: 10px; }
+.asset-market-live { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; color: #00c99a; font: .67rem var(--mono); letter-spacing: .04em; }
+.asset-market-live i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+.asset-market-body { padding: 18px 22px 16px; }
+.asset-market-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; }
+.asset-market-coins, .asset-market-ranges { display: flex; align-items: center; gap: 5px; padding: 4px; border: 1px solid #ffffff12; border-radius: 11px; background: #ffffff04; }
+.asset-market-coins button, .asset-market-ranges button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 8px; color: #91a8c2; background: transparent; font: 600 .68rem var(--mono); cursor: pointer; transition: .18s ease; }
+.asset-market-coins button:hover, .asset-market-ranges button:hover { color: #f4faff; background: #ffffff08; }
+.asset-market-coins button[aria-pressed="true"], .asset-market-ranges button[aria-pressed="true"] { color: #031522; background: linear-gradient(100deg, #0788ff, #00d9ff); }
+.asset-market-coins button:focus-visible, .asset-market-ranges button:focus-visible { outline: 2px solid #00d9ff; outline-offset: 2px; }
+.asset-market-price-block { display: flex; align-items: baseline; flex-wrap: wrap; gap: 9px; margin-left: auto; }
+.asset-market-price-block strong { color: #f2f8ff; font: 700 1.3rem var(--mono); }
+.asset-market-price-block span { color: #00c99a; font: 600 .7rem var(--mono); }
+.asset-market-price-block span.is-down { color: #ff718b; }
+.asset-market-chart-wrap { position: relative; min-height: 230px; margin-top: 16px; }
+.asset-market-chart-wrap canvas { display: block; width: 100%; height: 230px; }
+.asset-market-empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20px; color: #91a8c2; font-size: .83rem; text-align: center; }
+.asset-market-empty[hidden] { display: none; }
+.asset-market-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; color: #70859e; font: .62rem var(--mono); }
+@media (max-width: 700px) {
+  .asset-market-panel { margin-top: 14px; border-radius: 16px; }
+  .asset-market-panel .asset-panel-heading { min-height: 54px; padding: 0 15px; }
+  .asset-market-live { font-size: .57rem; }
+  .asset-market-body { padding: 13px 14px 12px; }
+  .asset-market-toolbar { gap: 10px; }
+  .asset-market-coins { flex: 1 1 100%; justify-content: space-between; }
+  .asset-market-coins button { flex: 1; padding: 0 8px; }
+  .asset-market-price-block { margin-left: 0; }
+  .asset-market-price-block strong { font-size: 1.05rem; }
+  .asset-market-price-block span { font-size: .59rem; }
+  .asset-market-ranges { margin-left: auto; }
+  .asset-market-ranges button { min-height: 32px; padding: 0 9px; font-size: .58rem; }
+  .asset-market-chart-wrap, .asset-market-chart-wrap canvas { min-height: 190px; height: 190px; }
+  .asset-market-foot { flex-direction: column; gap: 4px; font-size: .56rem; }
+}
