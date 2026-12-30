@@ -1,0 +1,19 @@
+# Local and production secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.ppk
+
+# Runtime data and user uploads
+/data/*
+!/data/.htaccess
+/uploads/*
+!/uploads/.htaccess
+/tmp/*
+
+# Database exports and logs
+*.sql
+*.sql.gz
+*.log

@@ -1,0 +1,27 @@
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Redirect legacy index filenames to their directory's canonical URL.
+  RewriteCond %{THE_REQUEST} \s/+[^\s?]*index\.(?:php|html)(?:[?\s]) [NC]
+  RewriteCond %{REQUEST_URI} ^(.*/)index\.(?:php|html)$ [NC]
+  RewriteRule ^(?:.*/)?index\.(?:php|html)$ %1 [R=308,L,NE]
+
+  # Redirect all direct PHP/HTML requests to extensionless URLs.
+  RewriteCond %{THE_REQUEST} \s/+[^\s?]+\.(?:php|html)(?:[?\s]) [NC]
+  RewriteCond %{REQUEST_URI} ^(.*)\.(?:php|html)$ [NC]
+  RewriteRule ^(.+)\.(?:php|html)$ %1 [R=308,L,NE]
+
+  # Digital account routes have stable public paths without file extensions.
+  RewriteRule ^digital/user/(login|register|dashboard|deposit|deposit-now|wallets|withdraw|withdraw-now|transfer|transfer-now|fdr|fdr-plans|dps|dps-plans|transactions|statement|referral|support|account-level|settings|logout)/?$ digital-assets/$1.php [L,QSA,NC]
+
+  # Resolve clean public URLs to their existing PHP or HTML files.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.php -f
+  RewriteRule ^(.+?)/?$ $1.php [L,QSA]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L,QSA]
+</IfModule>
