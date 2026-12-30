@@ -58,11 +58,6 @@
   </div>
 </footer>
 
-<a class="qft-whatsapp-chat" href="<?= e(support_whatsapp_url('Hello, I need support from Quantum Family Trust.')) ?>" target="_blank" rel="noopener noreferrer" aria-label="Chat with support on WhatsApp">
-  <span class="qft-whatsapp-chat__icon" aria-hidden="true">&#9993;</span>
-  <span class="qft-whatsapp-chat__copy"><strong>WhatsApp support</strong><small><?= e(SUPPORT_WHATSAPP_DISPLAY) ?></small></span>
-</a>
-
 <script src="<?= e(base_url('assets/js/main.js')) ?>"></script>
 </body>
 </html>

@@ -70,4 +70,9 @@ $desc   = $pageDesc ?? 'A private family trust structure protecting property, in
   </div>
 </header>
 
+<a class="qft-whatsapp-chat" href="<?= e(support_whatsapp_url('Hello, I need support from Quantum Family Trust.')) ?>" target="_blank" rel="noopener noreferrer" aria-label="Chat with support on WhatsApp" style="position:fixed!important;z-index:2147483000!important;right:20px!important;bottom:20px!important;display:flex!important;align-items:center!important;gap:10px!important;padding:10px 16px!important;border:1px solid #20c875!important;border-radius:999px!important;background:#123524!important;color:#fff!important;box-shadow:0 8px 28px #0009!important;text-decoration:none!important;visibility:visible!important;opacity:1!important">
+  <span aria-hidden="true" style="display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#20c875;color:#052416;font:bold 16px Arial,sans-serif">WA</span>
+  <span style="display:grid;gap:2px;font-family:Arial,sans-serif"><strong style="font-size:14px">Chat with us</strong><small style="font-size:11px;color:#b8d8c6">WhatsApp · <?= e(SUPPORT_WHATSAPP_DISPLAY) ?></small></span>
+</a>
+
 <main>

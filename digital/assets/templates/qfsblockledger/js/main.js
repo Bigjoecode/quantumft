@@ -1320,9 +1320,10 @@
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.setAttribute('aria-label', 'Chat with support on WhatsApp');
-  link.innerHTML = '<span class="qft-whatsapp-chat__icon" aria-hidden="true">&#9993;</span><span class="qft-whatsapp-chat__copy"><strong>WhatsApp support</strong><small>+1 (716) 974-9661</small></span>';
+  link.style.cssText = 'position:fixed!important;z-index:2147483000!important;right:20px!important;bottom:20px!important;display:flex!important;align-items:center!important;gap:10px!important;padding:10px 16px!important;border:1px solid #20c875!important;border-radius:999px!important;background:#123524!important;color:#fff!important;box-shadow:0 8px 28px #0009!important;text-decoration:none!important;visibility:visible!important;opacity:1!important;font-family:Arial,sans-serif';
+  link.innerHTML = '<span aria-hidden="true" style="display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#20c875;color:#052416;font:bold 16px Arial,sans-serif">WA</span><span style="display:grid;gap:2px"><strong style="font-size:14px">Chat with us</strong><small style="font-size:11px;color:#b8d8c6">WhatsApp · +1 (716) 974-9661</small></span>';
   var style = document.createElement('style');
-  style.textContent = '.qft-whatsapp-chat{position:fixed;z-index:10000;right:20px;bottom:20px;display:inline-flex;align-items:center;gap:11px;padding:11px 16px;border:1px solid #1d9b62;border-radius:999px;background:#0b2118;color:#f3fff8;box-shadow:0 12px 32px #0008;text-decoration:none;font-family:Arial,sans-serif;transition:transform .2s,background .2s}.qft-whatsapp-chat:hover{transform:translateY(-2px);background:#103523;color:#fff}.qft-whatsapp-chat__icon{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#20c875;color:#052416;font-size:21px}.qft-whatsapp-chat__copy{display:grid;gap:2px}.qft-whatsapp-chat__copy strong{font-size:13px}.qft-whatsapp-chat__copy small{color:#b8d8c6;font-size:11px}@media(max-width:520px){.qft-whatsapp-chat{right:12px;bottom:12px;padding:9px 11px}.qft-whatsapp-chat__icon{width:34px;height:34px}}';
+  style.textContent = '@media(max-width:520px){.qft-whatsapp-chat{right:12px!important;bottom:12px!important;padding:8px 11px!important}.qft-whatsapp-chat>span:first-child{width:36px!important;height:36px!important}.qft-whatsapp-chat small{font-size:10px!important}}';
   document.head.appendChild(style);
   document.body.appendChild(link);
 })();
