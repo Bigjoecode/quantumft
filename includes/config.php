@@ -90,6 +90,7 @@ $SITES = [
             'about'         => ['About', 'about.php'],
             'structure'     => ['Trust Structure', 'structure.php'],
             'beneficiaries' => ['Beneficiaries', 'beneficiaries.php'],
+            'reviews'       => ['Reviews', 'reviews.php'],
         ],
         'cta'     => ['Speak With a Trustee', 'contact.php?channel=whatsapp'],
     ],

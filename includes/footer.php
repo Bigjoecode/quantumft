@@ -21,6 +21,7 @@
         <a href="<?= e(base_url('about.php')) ?>">About the Trust</a>
         <a href="<?= e(base_url('structure.php')) ?>">Trust Structure</a>
         <a href="<?= e(base_url('beneficiaries.php')) ?>">Considering Beneficiaries</a>
+        <a href="<?= e(base_url('reviews.php')) ?>">Trust Reviews</a>
         <a href="<?= e(base_url('contact.php?channel=whatsapp')) ?>">Speak With a Trustee on WhatsApp</a>
         <a href="<?= e(base_url('portal/login.php')) ?>">Family Portal sign-in</a>
         <a href="<?= e(base_url('privacy.php')) ?>">Privacy Policy</a>

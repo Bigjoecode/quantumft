@@ -13,6 +13,7 @@ function admin_head(string $title, string $active = '', ?array $u = null): void
         'settings'  => ['Settings', 'settings.php', 'compass'],
         '-portal'   => 'Family Portal',
         'requests'  => ['Requests', 'requests.php', 'heart'],
+        'beneficiaries' => ['Beneficiaries', 'beneficiaries.php', 'tree'],
         'members'   => ['Family Members', 'members.php', 'tree'],
         'documents' => ['Documents', 'documents.php', 'lock'],
         'announcements' => ['Announcements', 'announcements.php', 'clock'],
@@ -21,6 +22,7 @@ function admin_head(string $title, string $active = '', ?array $u = null): void
         $nav['-digital-assets'] = 'Digital Assets';
         $nav['payment-methods'] = ['Payment Methods', 'payment-methods.php', 'wallet'];
         $nav['deposit-requests'] = ['Deposit Requests', 'deposit-requests.php', 'coins'];
+        $nav['reviews'] = ['Trust Reviews', 'reviews.php', 'heart'];
         $nav['-staff'] = 'Administration';
         $nav['users'] = ['Staff Users', 'users.php', 'shield'];
     }

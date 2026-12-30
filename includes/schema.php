@@ -79,6 +79,19 @@ function install_schema(PDO $pdo): void
             updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
 
+        "CREATE TABLE IF NOT EXISTS trust_reviews (
+            id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            author_name VARCHAR(120) NOT NULL,
+            attribution VARCHAR(160) NOT NULL DEFAULT '',
+            body TEXT NOT NULL,
+            rating TINYINT UNSIGNED NOT NULL DEFAULT 5,
+            sort_order INT NOT NULL DEFAULT 0,
+            published TINYINT(1) NOT NULL DEFAULT 0,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP,
+            INDEX (published, sort_order)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+
         "CREATE TABLE IF NOT EXISTS practice_areas (
             id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
             slug VARCHAR(60) NOT NULL UNIQUE,

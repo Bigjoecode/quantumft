@@ -1,6 +1,8 @@
 <?php
 require __DIR__ . '/includes/config.php';
 require __DIR__ . '/includes/diagrams.php';
+require __DIR__ . '/includes/reviews.php';
+$publishedReviews = public_trust_reviews(3);
 $site = 'trust';
 $active = 'home';
 $pageTitle = 'Private Family Trust for Generations';
@@ -201,6 +203,24 @@ require __DIR__ . '/includes/header.php';
     </div>
   </div>
 </section>
+
+<?php if ($publishedReviews): ?>
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head center reveal"><span class="eyebrow">Trust Reviews</span><h2>Words from our community</h2></div>
+    <div class="grid grid-3">
+      <?php foreach ($publishedReviews as $review): ?>
+        <article class="card review-card reveal">
+          <p class="review-stars" aria-label="<?= (int) $review['rating'] ?> out of 5 stars"><?= str_repeat('★', (int) $review['rating']) ?><span><?= str_repeat('☆', 5 - (int) $review['rating']) ?></span></p>
+          <blockquote><?= nl2br(e($review['body'])) ?></blockquote>
+          <p class="review-author"><strong><?= e($review['author_name']) ?></strong><?php if ($review['attribution'] !== ''): ?><br><span class="muted"><?= e($review['attribution']) ?></span><?php endif; ?></p>
+        </article>
+      <?php endforeach; ?>
+    </div>
+    <p class="center" style="margin-top:1.5rem"><a class="btn btn-ghost" href="<?= e(base_url('reviews.php')) ?>">Read all reviews <?= icon('arrow') ?></a></p>
+  </div>
+</section>
+<?php endif; ?>
 
 <!-- CTA -->
 <section class="section">

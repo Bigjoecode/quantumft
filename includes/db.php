@@ -65,7 +65,8 @@ function ensure_schema(): void
     try {
         if (!db()->query("SHOW COLUMNS FROM users LIKE 'reset_expires'")->fetchColumn()
             || !db()->query("SHOW TABLES LIKE 'mail_log'")->fetchColumn()
-            || !db()->query("SHOW TABLES LIKE 'distribution_requests'")->fetchColumn()) {
+            || !db()->query("SHOW TABLES LIKE 'distribution_requests'")->fetchColumn()
+            || !db()->query("SHOW TABLES LIKE 'trust_reviews'")->fetchColumn()) {
             require_once __DIR__ . '/schema.php';
             install_schema(db());
         }
