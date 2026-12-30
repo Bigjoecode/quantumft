@@ -17,19 +17,29 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+/* Hosting environments that do not pass Apache SetEnv values to PHP can keep
+   production settings in data/private-config.php. That directory is denied by
+   data/.htaccess and the file is ignored by Git. */
+$__privateConfigPath = __DIR__ . '/../data/private-config.php';
+$__privateConfig = is_file($__privateConfigPath) ? require $__privateConfigPath : [];
+if (!is_array($__privateConfig)) $__privateConfig = [];
+if (!defined('QFT_PRIVATE_CONFIG')) define('QFT_PRIVATE_CONFIG', $__privateConfig);
+unset($__privateConfigPath, $__privateConfig);
+
 require_once __DIR__ . '/db.php';
 
 const SITE_NAME = 'Quantum Family Trust';
 
 /* Public address of the site, used for links in emails (password resets, invitations).
    Set this when the site goes live, e.g. 'https://www.yourdomain.com' (no trailing slash, no folder). */
-$__siteUrl = rtrim(trim((string) (getenv('QFT_SITE_URL') ?: '')), '/');
-$__production = strtolower((string) (getenv('QFT_ENV') ?: 'development')) === 'production';
+$__privateConfig = QFT_PRIVATE_CONFIG;
+$__siteUrl = rtrim(trim((string) (getenv('QFT_SITE_URL') ?: ($__privateConfig['site_url'] ?? ''))), '/');
+$__production = strtolower((string) (getenv('QFT_ENV') ?: ($__privateConfig['env'] ?? 'development'))) === 'production';
 if ($__production && ($__siteUrl === '' || !filter_var($__siteUrl, FILTER_VALIDATE_URL) || parse_url($__siteUrl, PHP_URL_SCHEME) !== 'https')) {
     throw new RuntimeException('Set QFT_SITE_URL to the canonical HTTPS site URL before running in production.');
 }
 define('SITE_URL', $__siteUrl);
-unset($__siteUrl, $__production);
+unset($__siteUrl, $__production, $__privateConfig);
 
 /* Contact details: edited in Admin → Settings once the database is set up. */
 $__settings = load_settings();
