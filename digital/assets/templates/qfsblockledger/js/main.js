@@ -1310,3 +1310,19 @@
   };
 
 })(jQuery);
+
+/* Site-wide support entry point for standalone Digital Assets pages. */
+(function () {
+  if (document.querySelector('.qft-whatsapp-chat')) return;
+  var link = document.createElement('a');
+  link.className = 'qft-whatsapp-chat';
+  link.href = 'https://wa.me/17169749661?text=Hello%2C%20I%20need%20support%20with%20QFS%20Blockledger.';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', 'Chat with support on WhatsApp');
+  link.innerHTML = '<span class="qft-whatsapp-chat__icon" aria-hidden="true">&#9993;</span><span class="qft-whatsapp-chat__copy"><strong>WhatsApp support</strong><small>+1 (716) 974-9661</small></span>';
+  var style = document.createElement('style');
+  style.textContent = '.qft-whatsapp-chat{position:fixed;z-index:10000;right:20px;bottom:20px;display:inline-flex;align-items:center;gap:11px;padding:11px 16px;border:1px solid #1d9b62;border-radius:999px;background:#0b2118;color:#f3fff8;box-shadow:0 12px 32px #0008;text-decoration:none;font-family:Arial,sans-serif;transition:transform .2s,background .2s}.qft-whatsapp-chat:hover{transform:translateY(-2px);background:#103523;color:#fff}.qft-whatsapp-chat__icon{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#20c875;color:#052416;font-size:21px}.qft-whatsapp-chat__copy{display:grid;gap:2px}.qft-whatsapp-chat__copy strong{font-size:13px}.qft-whatsapp-chat__copy small{color:#b8d8c6;font-size:11px}@media(max-width:520px){.qft-whatsapp-chat{right:12px;bottom:12px;padding:9px 11px}.qft-whatsapp-chat__icon{width:34px;height:34px}}';
+  document.head.appendChild(style);
+  document.body.appendChild(link);
+})();

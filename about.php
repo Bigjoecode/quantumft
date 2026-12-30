@@ -91,7 +91,7 @@ require __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="cta-band reveal">
       <div><h2>Meet with a trustee</h2><p>A confidential first conversation about your family, your assets and your goals.</p></div>
-      <a class="btn btn-primary" href="<?= e(base_url('contact.php')) ?>">Speak With a Trustee <?= icon('arrow') ?></a>
+      <a class="btn btn-primary" href="<?= e(base_url('contact.php?channel=whatsapp')) ?>">Speak With a Trustee <?= icon('arrow') ?></a>
     </div>
   </div>
 </section>

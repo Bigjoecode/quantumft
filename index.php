@@ -210,7 +210,7 @@ require __DIR__ . '/includes/header.php';
         <h2>Begin your family's<span class="br"><em>trust conversation.</em></span></h2>
         <p>Speak in confidence with a trustee about protecting your family's assets in the United States.</p>
       </div>
-      <a class="btn btn-primary" href="<?= e(base_url('contact.php')) ?>">Speak With a Trustee <?= icon('arrow') ?></a>
+      <a class="btn btn-primary" href="<?= e(base_url('contact.php?channel=whatsapp')) ?>">Speak With a Trustee <?= icon('arrow') ?></a>
     </div>
   </div>
 </section>

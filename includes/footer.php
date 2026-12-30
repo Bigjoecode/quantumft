@@ -11,7 +11,7 @@
         <p>A private family trust that holds and protects property, investments, business interests and digital assets for present and future generations of the family.</p>
         <ul class="footer-contact">
           <li><?= icon('mail', 'ic ic-sm') ?><a href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a></li>
-          <li><?= icon('phone', 'ic ic-sm') ?><span><?= e(CONTACT_PHONE) ?></span></li>
+          <li><?= icon('phone', 'ic ic-sm') ?><a href="<?= e(support_whatsapp_url('Hello, I need support from Quantum Family Trust.')) ?>" target="_blank" rel="noopener noreferrer"><?= e(SUPPORT_WHATSAPP_DISPLAY) ?> · WhatsApp</a></li>
           <li><?= icon('pin', 'ic ic-sm') ?><span><?= e(OFFICE_US) ?></span></li>
         </ul>
       </div>
@@ -21,7 +21,7 @@
         <a href="<?= e(base_url('about.php')) ?>">About the Trust</a>
         <a href="<?= e(base_url('structure.php')) ?>">Trust Structure</a>
         <a href="<?= e(base_url('beneficiaries.php')) ?>">Considering Beneficiaries</a>
-        <a href="<?= e(base_url('contact.php')) ?>">Speak With a Trustee</a>
+        <a href="<?= e(base_url('contact.php?channel=whatsapp')) ?>">Speak With a Trustee on WhatsApp</a>
         <a href="<?= e(base_url('portal/login.php')) ?>">Family Portal sign-in</a>
         <a href="<?= e(base_url('privacy.php')) ?>">Privacy Policy</a>
       </div>
@@ -57,6 +57,11 @@
     </div>
   </div>
 </footer>
+
+<a class="qft-whatsapp-chat" href="<?= e(support_whatsapp_url('Hello, I need support from Quantum Family Trust.')) ?>" target="_blank" rel="noopener noreferrer" aria-label="Chat with support on WhatsApp">
+  <span class="qft-whatsapp-chat__icon" aria-hidden="true">&#9993;</span>
+  <span class="qft-whatsapp-chat__copy"><strong>WhatsApp support</strong><small><?= e(SUPPORT_WHATSAPP_DISPLAY) ?></small></span>
+</a>
 
 <script src="<?= e(base_url('assets/js/main.js')) ?>"></script>
 </body>

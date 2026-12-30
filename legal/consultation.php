@@ -129,7 +129,7 @@ require __DIR__ . '/../includes/header.php';
       <div class="card" style="margin-top:1.5rem">
         <h3>Prefer to call or email?</h3>
         <ul class="ticks">
-          <li><span><strong>Phone:</strong> <?= e(CONTACT_PHONE) ?></span></li>
+          <li><span><strong>WhatsApp support:</strong> <a class="accent" href="<?= e(support_whatsapp_url('Hello, I would like to discuss a legal consultation.')) ?>" target="_blank" rel="noopener noreferrer"><?= e(SUPPORT_WHATSAPP_DISPLAY) ?></a></span></li>
           <li><span><strong>Email:</strong> <a class="accent" href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a></span></li>
           <li><span><strong>Office:</strong> <a class="accent" href="<?= e(base_url('legal/offices.php')) ?>">United States</a></span></li>
         </ul>

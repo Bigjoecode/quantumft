@@ -2,6 +2,11 @@
 require __DIR__ . '/includes/config.php';
 require __DIR__ . '/includes/inquiry.php';
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' && (string) ($_GET['channel'] ?? '') === 'whatsapp') {
+    header('Location: ' . support_whatsapp_url('Hello, I would like to speak with a trustee.'), true, 302);
+    exit;
+}
+
 $depts = [
     'trust'  => ['Family Trust',   'Speak With a Trustee',  'Talk confidentially with a trustee about forming a family trust, adding assets or planning for beneficiaries.'],
     'crypto' => ['Digital Assets', 'Request a Briefing',    'Request a briefing on custody, investment policy and inheritance planning for your digital assets.'],
@@ -110,7 +115,7 @@ require __DIR__ . '/includes/header.php';
       <h2 style="font-size:2rem">Other ways to reach us</h2>
       <ul class="ticks" style="margin:1.2rem 0 2rem">
         <li><span><strong>Email:</strong> <a class="accent" href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a></span></li>
-        <li><span><strong>Phone:</strong> <?= e(CONTACT_PHONE) ?></span></li>
+        <li><span><strong>WhatsApp support:</strong> <a class="accent" href="<?= e(support_whatsapp_url('Hello, I would like to speak with a trustee.')) ?>" target="_blank" rel="noopener noreferrer"><?= e(SUPPORT_WHATSAPP_DISPLAY) ?></a></span></li>
         <li><span><strong>Office:</strong> <?= e(OFFICE_US) ?></span></li>
       </ul>
       <div class="callout">

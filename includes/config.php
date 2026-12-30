@@ -48,6 +48,14 @@ define('CONTACT_PHONE', $__settings['contact_phone'] ?? '+1 (000) 000-0000');
 define('OFFICE_US',     $__settings['office_us']     ?? 'United States Office');
 unset($__settings);
 
+const SUPPORT_WHATSAPP_NUMBER = '17169749661';
+const SUPPORT_WHATSAPP_DISPLAY = '+1 (716) 974-9661';
+
+function support_whatsapp_url(string $message = 'Hello, I would like to speak with a trustee.'): string
+{
+    return 'https://wa.me/' . SUPPORT_WHATSAPP_NUMBER . '?text=' . rawurlencode($message);
+}
+
 /** Web path to the site root, e.g. "/quantumft/" — works in any sub-folder. */
 function base_url(string $path = ''): string
 {
@@ -83,7 +91,7 @@ $SITES = [
             'structure'     => ['Trust Structure', 'structure.php'],
             'beneficiaries' => ['Beneficiaries', 'beneficiaries.php'],
         ],
-        'cta'     => ['Speak With a Trustee', 'contact.php'],
+        'cta'     => ['Speak With a Trustee', 'contact.php?channel=whatsapp'],
     ],
     'legal' => [
         'brand'   => 'QFT Legal',

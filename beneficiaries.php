@@ -152,7 +152,7 @@ require __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="cta-band reveal">
       <div><h2>Plan for every member of your family</h2><p>Talk through your beneficiaries confidentially with a trustee and our trust counsel.</p></div>
-      <a class="btn btn-primary" href="<?= e(base_url('contact.php')) ?>">Speak With a Trustee <?= icon('arrow') ?></a>
+      <a class="btn btn-primary" href="<?= e(base_url('contact.php?channel=whatsapp')) ?>">Speak With a Trustee <?= icon('arrow') ?></a>
     </div>
   </div>
 </section>
