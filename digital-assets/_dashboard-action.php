@@ -3,7 +3,7 @@ require_once __DIR__ . '/_account.php';
 if (!asset_accounts_ready()) { http_response_code(503); exit('The account workspace is temporarily unavailable. Please try again later.'); }
 $account = asset_account_require();
 $actionScreens = [
-    'deposit-now' => ['title' => 'Deposit Money', 'description' => 'Choose a deposit method and submit a simulated deposit for this demo account.', 'kind' => 'deposit', 'methods' => ['Bank Transfer · USD' => 'USD', 'Bitcoin · BTC' => 'BTC', 'Ethereum · ETH' => 'ETH', 'USDT · TRC20' => 'USDT']],
+    'deposit-now' => ['title' => 'Deposit Money', 'description' => 'Review the supported crypto deposit addresses below. The form records simulated activity for the demo account only.', 'kind' => 'deposit', 'methods' => ['Bank Transfer · USD' => 'USD', 'Bitcoin · BTC' => 'BTC', 'Stellar · XLM' => 'XLM', 'XRP · XRP Ledger' => 'XRP', 'Ethereum · ETH' => 'ETH', 'Solana · SOL' => 'SOL', 'Tether · USDT (confirm network)' => 'USDT']],
     'withdraw-now' => ['title' => 'Withdraw Money', 'description' => 'Choose a withdrawal method and submit a simulated withdrawal for this demo account.', 'kind' => 'withdrawal', 'methods' => ['Bank Withdrawal · USD' => 'USD', 'USDT · TRC20' => 'USDT', 'Bitcoin · BTC' => 'BTC', 'Ethereum · ETH' => 'ETH']],
     'transfer-now' => ['title' => 'Transfer Money Within QFS Blockledger', 'description' => 'Enter sample details to create a simulated transfer record. No funds will be sent.', 'kind' => 'transfer'],
     'fdr-plans' => ['title' => 'Fixed Deposit Receipt Plans', 'description' => 'Select a demo plan and amount to see how an application appears in account history. No return or contract is created.', 'kind' => 'fdr', 'plans' => 3],
@@ -78,6 +78,28 @@ require __DIR__ . '/_dashboard-head.php';
         <?php if ($flash): ?><div class="asset-demo-result"><strong>Sample transaction recorded</strong><span><?= e((string) $flash) ?> · No funds moved.</span><a href="<?= e(asset_account_url('transactions.php')) ?>">View history <?= icon('arrow') ?></a></div><?php endif; ?>
         <?php if ($formError): ?><div class="asset-demo-error" role="alert"><?= e($formError) ?></div><?php endif; ?>
         <p class="asset-screen-description"><?= e($screen['description']) ?></p>
+        <?php if ($dashboardAction === 'deposit-now'): ?>
+          <section class="asset-deposit-addresses" aria-labelledby="deposit-address-heading">
+            <div class="asset-deposit-address-heading"><div><span class="asset-overline">CRYPTO PAYMENT METHODS</span><h3 id="deposit-address-heading">Deposit addresses</h3></div><span class="asset-screen-status">Copy before sending</span></div>
+            <p class="asset-deposit-address-note">Send only the listed asset to its matching address. Confirm the network before sending USDT. Transfers are irreversible, and this portal does not monitor or automatically credit deposits.</p>
+            <div class="asset-deposit-address-grid">
+              <?php foreach ([
+                  ['BTC', 'Bitcoin network', 'bc1qar3fqkpw0afjqz5tnlz5nwput9jea3kflae86k'],
+                  ['XLM', 'Stellar network', 'GD3ZY6SWLR73BBMPIPND4LXGP3LZAE36IJ25T5DLWXZ4RE2BPLL5JBR3'],
+                  ['XRP', 'XRP Ledger', 'rst93op3mzBZL1DXnH9d6QubHgMJR61Bje'],
+                  ['USDT', 'Network must be confirmed', 'TGfNLUCQVUj7h3x7dsmKRp5BKDeCYf74HC'],
+                  ['ETH', 'Ethereum network', '0x920fF6FCe2ED4d9f39c2A4d98316659c265f1F56'],
+                  ['SOL', 'Solana network', '9hn3q9fdKcwj2UqLR2VCKPZkZFLrTJSBUES6Cq7tcHWL'],
+              ] as [$currency, $network, $address]): ?>
+                <article class="asset-deposit-address-card">
+                  <div class="asset-deposit-address-top"><strong><?= e($currency) ?></strong><span><?= e($network) ?></span></div>
+                  <code><?= e($address) ?></code>
+                  <button type="button" data-copy-wallet="<?= e($address) ?>"><span>Copy address</span></button>
+                </article>
+              <?php endforeach; ?>
+            </div>
+          </section>
+        <?php endif; ?>
         <?php if ($demoEnabled): ?>
           <form class="asset-demo-form" method="post">
             <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
@@ -102,4 +124,31 @@ require __DIR__ . '/_dashboard-head.php';
       </section>
       <aside class="asset-screen-aside"><span class="asset-overline">ACCOUNT HOLDER</span><div class="asset-aside-person"><span class="asset-avatar"><?= e($dashboardInitials ?: 'Q') ?></span><strong><?= e($account['name']) ?></strong></div><div class="asset-aside-divider"></div><span class="asset-overline">ACCOUNT STATUS</span><strong class="asset-aside-status"><?= $demoEnabled ? 'Demo account' : 'Profile active' ?></strong><p>Demo activity is recorded separately and never changes a balance.</p><a href="<?= e(asset_account_url('dashboard.php')) ?>">Return to dashboard <?= icon('arrow') ?></a></aside>
     </div>
+    <?php if ($dashboardAction === 'deposit-now'): ?>
+    <script>
+    document.querySelectorAll('[data-copy-wallet]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var address = button.dataset.copyWallet;
+        var copy = navigator.clipboard && window.isSecureContext
+          ? navigator.clipboard.writeText(address)
+          : Promise.reject();
+        copy.catch(function () {
+          var field = document.createElement('textarea');
+          field.value = address;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          document.execCommand('copy');
+          field.remove();
+        }).finally(function () {
+          var label = button.querySelector('span');
+          label.textContent = 'Copied';
+          window.setTimeout(function () { label.textContent = 'Copy address'; }, 1500);
+        });
+      });
+    });
+    </script>
+    <?php endif; ?>
 <?php require __DIR__ . '/_dashboard-foot.php'; ?>

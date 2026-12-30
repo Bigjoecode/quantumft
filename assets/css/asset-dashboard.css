@@ -365,3 +365,25 @@
   .asset-market-chart-wrap, .asset-market-chart-wrap canvas { min-height: 190px; height: 190px; }
   .asset-market-foot { flex-direction: column; gap: 4px; font-size: .56rem; }
 }
+
+.asset-deposit-addresses { margin-top: 22px; padding: clamp(14px, 2vw, 22px); border: 1px solid #00d9ff20; border-radius: 17px; background: #00d9ff05; }
+.asset-deposit-address-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.asset-deposit-address-heading h3 { margin: 5px 0 0; color: #eef7ff; font-size: 1.02rem; }
+.asset-deposit-address-note { margin: 12px 0 15px; color: #91a8c2; font-size: .75rem; line-height: 1.6; }
+.asset-deposit-address-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.asset-deposit-address-card { min-width: 0; display: grid; gap: 10px; padding: 13px; border: 1px solid #ffffff12; border-radius: 12px; background: #08111d; }
+.asset-deposit-address-top { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+.asset-deposit-address-top strong { color: #00d9ff; font: 700 .8rem var(--mono); }
+.asset-deposit-address-top span { color: #8da5c0; font-size: .64rem; text-align: right; }
+.asset-deposit-address-card code { display: block; min-width: 0; color: #e8f2ff; font: .68rem/1.55 var(--mono); overflow-wrap: anywhere; user-select: all; }
+.asset-deposit-address-card button { justify-self: start; min-height: 32px; padding: 0 10px; border: 1px solid #00d9ff3b; border-radius: 8px; color: #00d9ff; background: #00d9ff0c; font: 600 .64rem var(--sans); cursor: pointer; }
+.asset-deposit-address-card button:hover { border-color: #00d9ff88; background: #00d9ff16; }
+.asset-deposit-address-card button:focus-visible { outline: 2px solid #00d9ff; outline-offset: 2px; }
+@media (max-width: 700px) {
+  .asset-deposit-addresses { margin-top: 15px; padding: 13px; border-radius: 14px; }
+  .asset-deposit-address-heading { align-items: flex-start; }
+  .asset-deposit-address-heading .asset-screen-status { max-width: 120px; text-align: center; white-space: normal; }
+  .asset-deposit-address-grid { grid-template-columns: 1fr; gap: 8px; }
+  .asset-deposit-address-card { gap: 8px; padding: 11px; }
+  .asset-deposit-address-card code { font-size: .65rem; }
+}

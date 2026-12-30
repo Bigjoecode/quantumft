@@ -157,7 +157,7 @@ function asset_demo_transaction_create(array $account, string $kind, string $wal
 {
     if (empty($account['demo_mode']) || !asset_demo_ready() || $amount <= 0 || $amount > 1000000) return null;
     if (!in_array($kind, ['deposit', 'withdrawal', 'transfer', 'fdr', 'dps'], true)) return null;
-    if (!in_array($wallet, ['USD', 'EUR', 'GBP', 'BTC', 'ETH', 'USDT'], true)) return null;
+    if (!in_array($wallet, ['USD', 'EUR', 'GBP', 'BTC', 'XLM', 'XRP', 'ETH', 'SOL', 'USDT'], true)) return null;
     $reference = 'DEMO-' . strtoupper(bin2hex(random_bytes(5)));
     $st = db()->prepare('INSERT INTO digital_asset_demo_transactions (account_id, reference, kind, wallet, amount, details, status) VALUES (?, ?, ?, ?, ?, ?, ?)');
     $st->execute([(int) $account['id'], $reference, $kind, $wallet, number_format($amount, 2, '.', ''), mb_substr($details, 0, 190), 'Simulated']);
